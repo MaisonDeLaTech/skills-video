@@ -8,7 +8,7 @@ Mes skills pour faire des vidéos (shorts, YouTube, anglais) avec Claude Code + 
 2. Clone ce dépôt **dans ton dossier perso** sous le nom `skills-video` :
    ```
    cd ~
-   git clone https://github.com/bibarschalabi-code/skills-video.git
+   git clone https://github.com/MaisonDeLaTech/skills-video.git
    ```
 3. Clone le kit de montage de Nate Herk (licence MIT) **à côté** :
    ```
