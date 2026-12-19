@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a33-surligneur-document</title>
+<!--
+  FICHE ANIMATION
+  id       : A33
+  nom      : surligneur-document
+  montre   : Une page de texte, le surligneur passe sur les mots clés un par un
+  quand    : citer une définition ou une source
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 06:24-06:32
+  fonction : a33Surligne(t)  durée ≈ 4 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A33, le bloc HTML A33 dans une scène, la fonction JS A33.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A33 (début) ===== */
+.a33-page{position:absolute;left:310px;top:220px;width:1300px;height:640px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);padding:80px;font-size:50px;line-height:2}
+.a33-h{font-size:40px;font-weight:800;color:var(--lav);margin-bottom:30px}
+.a33-k{position:relative;display:inline-block;font-weight:900}
+.a33-m{position:absolute;left:-8px;right:-8px;top:18px;bottom:16px;background:var(--lav);opacity:.4;transform-origin:left}
+/* ===== CSS A33 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a33-surligneur-document" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA33" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A33 (début) ===== -->
+<div id="a33"><div class="a33-page"><div class="a33-h">ReAct : comment travaille un agent</div>
+L'agent <span class="a33-k"><span class="a33-m"></span>réfléchit</span> à la meilleure méthode,<br>puis il <span class="a33-k"><span class="a33-m"></span>agit</span> avec ses outils,<br>enfin il <span class="a33-k"><span class="a33-m"></span>se relit</span> et recommence.</div></div>
+<!-- ===== HTML A33 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A33 (début) =====
+function a33Surligne(t){
+  tl.fromTo('#a33 .a33-page',{y:200,opacity:0},{y:0,opacity:1,duration:.55,ease:'power3.out'},t);
+  tl.fromTo('#a33 .a33-m',{scaleX:0},{scaleX:1,duration:.4,stagger:.8,ease:'power2.inOut'},t+.9);
+  tl.fromTo('#a33 .a33-page',{scale:1},{scale:1.05,duration:3,ease:'none',immediateRender:false},t+.6);
+}
+// ===== JS A33 (fin) =====
+a33Surligne(0.1);
+tl.to({}, {duration:.01},3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a33-surligneur-document']=tl;
+</script></body></html>

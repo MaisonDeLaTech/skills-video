@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a26-qui-decide</title>
+<!--
+  FICHE ANIMATION
+  id       : A26
+  nom      : qui-decide
+  montre   : La carte « qui décide » se retourne : l'humain laisse la place à l'IA
+  quand    : « la différence : qui prend les décisions »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 03:20
+  fonction : a26Decide(t)  durée ≈ 3.8 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A26, le bloc HTML A26 dans une scène, la fonction JS A26.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A26 (début) ===== */
+.a26-h{position:absolute;left:0;width:1920px;top:110px;text-align:center;font-size:64px;font-weight:900}
+.a26-card{position:absolute;left:710px;top:260px;width:500px;height:660px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:60px;text-align:center}
+.a26-ico{position:absolute;left:110px;top:100px;width:280px;height:280px;border-radius:50%;background:var(--lav2);font-size:110px;font-weight:900;color:var(--blue);line-height:280px}
+.a26-n{position:absolute;left:0;width:500px;top:440px;font-size:66px;font-weight:900}
+.a26-s{position:absolute;left:0;width:500px;top:540px;font-size:38px;color:var(--lav);font-weight:700}
+.a26-back{background:var(--blue);color:#fff}
+/* ===== CSS A26 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a26-qui-decide" data-start="0" data-duration="3.8" data-width="1920" data-height="1080">
+<div id="sA26" class="scene clip" data-start="0" data-duration="3.8" data-track-index="1">
+<!-- ===== HTML A26 (début) ===== -->
+<div id="a26"><div class="a26-h">Qui décide ?</div>
+<div class="a26-card a26-front"><div class="a26-ico">toi</div><div class="a26-n">Toi</div><div class="a26-s">workflow</div></div>
+<div class="a26-card a26-back"><div class="a26-ico">IA</div><div class="a26-n">L'IA</div><div class="a26-s">agent</div></div></div>
+<!-- ===== HTML A26 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A26 (début) =====
+function a26Decide(t){
+  tl.fromTo('#a26 .a26-h',{y:-60,opacity:0},{y:0,opacity:1,duration:.4},t);
+  tl.fromTo('#a26 .a26-front',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(1.5)'},t+.2);
+  tl.set('#a26 .a26-back',{scaleX:0},t);
+  tl.to('#a26 .a26-front',{scaleX:0,duration:.3,ease:'power2.in'},t+1.8);
+  tl.to('#a26 .a26-back',{scaleX:1,duration:.35,ease:'back.out(1.6)'},t+2.1);
+}
+// ===== JS A26 (fin) =====
+a26Decide(0.1);
+tl.to({}, {duration:.01},3.79);
+window.__timelines=window.__timelines||{};window.__timelines['a26-qui-decide']=tl;
+</script></body></html>

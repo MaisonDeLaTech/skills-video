@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a36-barre-abonne-toi</title>
+<!--
+  FICHE ANIMATION
+  id       : A36
+  nom      : barre-abonne-toi
+  montre   : Barre de chaîne qui monte du bas : pouce, partage, bouton « S'abonner » cliqué qui devient vert
+  quand    : fin de vidéo : « laisse un like, abonne-toi »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 08:16
+  fonction : a36Abo(t)  durée ≈ 3.5 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A36, le bloc HTML A36 dans une scène, la fonction JS A36.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A36 (début) ===== */
+.a36-bar{position:absolute;left:260px;top:780px;width:1400px;height:200px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:100px}
+.a36-av{position:absolute;left:30px;top:30px;width:140px;height:140px;border-radius:50%;background:var(--lav)}
+.a36-nm{position:absolute;left:210px;top:72px;font-size:46px;font-weight:900}
+.a36-b{position:absolute;top:50px;width:240px;height:100px;border-radius:50px;background:var(--lav2);font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.a36-sub{left:1100px;width:270px;background:var(--red);color:#fff}
+.a36-cur{position:absolute;left:0;top:0;width:0;height:0;border-left:44px solid var(--ink);border-top:26px solid transparent;border-bottom:26px solid transparent}
+/* ===== CSS A36 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a36-barre-abonne-toi" data-start="0" data-duration="3.5" data-width="1920" data-height="1080">
+<div id="sA36" class="scene clip" data-start="0" data-duration="3.5" data-track-index="1">
+<!-- ===== HTML A36 (début) ===== -->
+<div id="a36"><div class="a36-bar"><div class="a36-av"></div><div class="a36-nm">Ta chaîne</div>
+<div class="a36-b a36-like" style="left:560px">J'aime</div><div class="a36-b" style="left:830px">Partager</div><div class="a36-b a36-sub">S'abonner</div></div><div class="a36-cur"></div></div>
+<!-- ===== HTML A36 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A36 (début) =====
+function a36Abo(t){
+  tl.fromTo('#a36 .a36-bar',{y:320},{y:0,duration:.55,ease:'back.out(1.3)'},t);
+  tl.fromTo('#a36 .a36-cur',{x:1800,y:500,rotation:-120},{x:940,y:890,duration:.6},t+.6);
+  tl.to('#a36 .a36-like',{backgroundColor:'#0201E5',color:'#ffffff',scale:1.1,duration:.15,yoyo:false},t+1.3);
+  tl.to('#a36 .a36-cur',{x:1500,duration:.5,ease:'power2.inOut'},t+1.6);
+  tl.to('#a36 .a36-sub',{scale:.88,duration:.1,yoyo:true,repeat:1},t+2.2);
+  tl.to('#a36 .a36-sub',{backgroundColor:'#22B356',duration:.2},t+2.4);
+}
+// ===== JS A36 (fin) =====
+a36Abo(0.1);
+tl.to({}, {duration:.01},3.49);
+window.__timelines=window.__timelines||{};window.__timelines['a36-barre-abonne-toi']=tl;
+</script></body></html>

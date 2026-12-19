@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A01 ligne-zigzag-point</title>
+<!--
+  FICHE ANIMATION
+  id       : A01
+  nom      : ligne-zigzag-point
+  montre   : le plan de la vidéo (4 à 6 étapes), toutes visibles d'un coup
+  quand    : « voici les 5 étapes », « on va voir ça en 4 temps » ; peut revenir en début de chaque chapitre pour montrer où on en est (changer l'index actif)
+  source   : Mo.D « How I Edit Videos for Free with Google Antigravity », 00:48-00:54 (revient à 03:40 et 07:04)
+             planche : .tmp/anims/mod-courbe-dots/planche.jpg
+  fonction : a01Zigzag(t, steps, activeIndex=0)  durée ≈ 2,2 s
+  ajoutée  : 2026-12-02
+  Règles   : ne pas dépasser 6 étapes ; labels courts (2 mots max) ; pas de radial-gradient
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"JBM";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A01 (début) ===== */
+.a01-wrap{position:absolute;left:160px;top:380px;width:1600px;height:360px}
+.a01-wrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.a01-path{fill:none;stroke:var(--lav);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.a01-node{position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--lav);transform:translate(-50%,-50%)}
+.a01-label{position:absolute;transform:translate(-50%,0);font-family:JBM;font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);white-space:nowrap;text-align:center;line-height:1.1}
+.a01-dot{position:absolute;width:58px;height:58px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 14px rgba(2,1,229,.14),0 14px 34px rgba(2,1,229,.35);transform:translate(-50%,-50%)}
+/* ===== CSS A01 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a01-zigzag" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA01" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A01 (début) ===== -->
+  <div class="a01-wrap" id="a01Wrap">
+    <svg viewBox="0 0 1600 360" preserveAspectRatio="none"><path id="a01Path" class="a01-path" d=""/></svg>
+    <!-- nodes + labels injectés par JS -->
+    <div class="a01-dot" id="a01Dot"></div>
+  </div>
+<!-- ===== HTML A01 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A01 (début) =====
+// steps = ['charte','recherche','montage','comparaison','ton style']
+function a01Zigzag(t, steps, activeIndex){
+  activeIndex = activeIndex || 0;
+  const wrap = document.getElementById('a01Wrap');
+  const W = 1600, H = 360, n = steps.length, pad = 90;
+  const xs = steps.map((_,i)=> pad + i*(W - 2*pad)/(n-1));
+  const ys = steps.map((_,i)=> i%2===0 ? 70 : H - 70);
+  // courbe lissée avec commandes C
+  let d = `M ${xs[0]} ${ys[0]}`;
+  for (let i=1;i<n;i++){
+    const x1 = xs[i-1] + (xs[i]-xs[i-1])*0.5;
+    const x2 = xs[i]   - (xs[i]-xs[i-1])*0.5;
+    d += ` C ${x1} ${ys[i-1]}, ${x2} ${ys[i]}, ${xs[i]} ${ys[i]}`;
+  }
+  const p = document.getElementById('a01Path');
+  p.setAttribute('d', d);
+  const L = p.getTotalLength();
+  p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+  // nodes + labels
+  steps.forEach((s,i)=>{
+    const node = document.createElement('div');
+    node.className = 'a01-node';
+    node.id = 'a01N'+i;
+    node.style.left = (xs[i]/W*100)+'%';
+    node.style.top  = (ys[i]/H*100)+'%';
+    node.style.opacity = 0;
+    wrap.appendChild(node);
+    const lab = document.createElement('div');
+    lab.className = 'a01-label';
+    lab.id = 'a01L'+i;
+    lab.style.left = (xs[i]/W*100)+'%';
+    lab.style.top  = ys[i] < H/2 ? '-56px' : (H+16)+'px';
+    lab.textContent = s;
+    lab.style.opacity = 0;
+    wrap.appendChild(lab);
+  });
+  const dot = document.getElementById('a01Dot');
+  dot.style.left = (xs[activeIndex]/W*100)+'%';
+  dot.style.top  = (ys[activeIndex]/H*100)+'%';
+  gsap.set(dot,{scale:0});
+  // dessin
+  tl.to(p, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}, t);
+  steps.forEach((_,i)=>{
+    const at = t + 0.15 + i*0.12;
+    tl.to('#a01N'+i, {opacity:1, duration:.3, ease:'back.out(2)'}, at);
+    tl.fromTo('#a01L'+i, {y:16,opacity:0,filter:'blur(8px)'}, {y:0,opacity:1,filter:'blur(0px)',duration:.4,ease:'power3.out'}, at);
+  });
+  tl.to(dot, {scale:1, duration:.45, ease:'back.out(2.2)'}, t + 1.2);
+  tl.to(dot, {scale:1.08, duration:.9, repeat:-1, yoyo:true, ease:'sine.inOut'}, t + 1.65);
+}
+// ===== JS A01 (fin) =====
+a01Zigzag(.3, ['charte','recherche','montage','comparaison','ton style'], 2);
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a01-zigzag']=tl;
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a27-roue-de-mots</title>
+<!--
+  FICHE ANIMATION
+  id       : A27
+  nom      : roue-de-mots
+  montre   : Une liste de mots techniques défile et s'arrête sur celui qu'on va expliquer
+  quand    : « tu as peut-être entendu le mot X »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 03:28
+  fonction : a27Roue(t)  durée ≈ 3.5 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A27, le bloc HTML A27 dans une scène, la fonction JS A27.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A27 (début) ===== */
+.a27-col{position:absolute;left:560px;top:0;width:800px}
+.a27-w{position:absolute;left:0;width:800px;height:150px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:40px;display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:900;color:var(--lav)}
+.a27-sel{position:absolute;left:530px;top:460px;width:860px;height:170px;border-radius:48px;border:8px solid var(--blue)}
+/* ===== CSS A27 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a27-roue-de-mots" data-start="0" data-duration="3.5" data-width="1920" data-height="1080">
+<div id="sA27" class="scene clip" data-start="0" data-duration="3.5" data-track-index="1">
+<!-- ===== HTML A27 (début) ===== -->
+<div id="a27"><div class="a27-col"><div class="a27-w a27-w0" style="top:470px">LLM</div><div class="a27-w a27-w1" style="top:660px">Prompt</div><div class="a27-w a27-w2" style="top:850px">RAG</div><div class="a27-w a27-w3" style="top:1040px">Agent</div><div class="a27-w a27-w4" style="top:1230px">Workflow</div></div><div class="a27-sel"></div></div>
+<!-- ===== HTML A27 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A27 (début) =====
+function a27Roue(t){
+  tl.fromTo('#a27 .a27-col',{y:300,opacity:0},{y:0,opacity:1,duration:.35},t);
+  tl.to('#a27 .a27-col',{y:-760,duration:1,ease:'power1.inOut'},t+.4);
+  tl.to('#a27 .a27-col',{y:-380,duration:.7,ease:'back.out(1.4)'},t+1.4);
+  tl.fromTo('#a27 .a27-sel',{scale:1.3,opacity:0},{scale:1,opacity:1,duration:.3},t+2);
+  tl.to('#a27 .a27-w2',{backgroundColor:'#0201E5',color:'#ffffff',duration:.25},t+2.2);
+}
+// ===== JS A27 (fin) =====
+a27Roue(0.1);
+tl.to({}, {duration:.01},3.49);
+window.__timelines=window.__timelines||{};window.__timelines['a27-roue-de-mots']=tl;
+</script></body></html>

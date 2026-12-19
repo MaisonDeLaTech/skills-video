@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A07 duel-meme-prompt</title>
+<!--
+  FICHE ANIMATION
+  id       : A07
+  nom      : duel-meme-prompt
+  montre   : deux outils reçoivent la même demande ; les deux résultats côte à côte, puis le gagnant est désigné
+  quand    : « le même prompt sur X et sur Y », comparatif de modèles ou d'outils
+  source   : Higgsfield AI « This Newest AI Model Makes 45-Second Videos… (HappyWan) », 20:35-20:37
+             planche : .tmp/anims/happywan-duel/planche.jpg
+  fonction : a07Duel(t, o)  o = {prompt, a, b, winner:0|1, verdictAt}
+  Règles   : remplacer les .a07-ph par des images ; pour des vidéos, wrappers à la racine (voir SKILL) 
+  ajoutée  : 2026-12-07
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#148A3C;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A07 (début) ===== */
+.a07-prompt{position:absolute;left:50%;top:120px;padding:26px 46px;background:#fff;border-radius:60px;box-shadow:0 20px 50px rgba(70,64,160,.16);font:700 34px Inter;white-space:nowrap}
+.a07-prompt b{color:var(--blue)}
+.a07-side{position:absolute;top:290px;width:800px}
+.a07-card{width:800px;height:480px;border-radius:34px;background:#fff;padding:14px;box-shadow:0 30px 70px rgba(70,64,160,.18);border:6px solid #fff}
+.a07-ph{width:100%;height:100%;border-radius:22px;background:var(--lav2)}
+.a07-name{margin-top:30px;text-align:center;font:900 46px Inter}
+.a07-win{position:absolute;right:-18px;top:-24px;padding:16px 30px;border-radius:40px;background:var(--blue);color:#fff;font:800 30px Inter}
+/* ===== CSS A07 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a07-duel" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA07" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A07 (début) ===== -->
+  <div class="a07-prompt" id="a07P"></div>
+  <div class="a07-side" id="a07S0" style="left:120px"><div class="a07-card" id="a07C0"><div class="a07-ph"></div></div><div class="a07-name" id="a07N0"></div></div>
+  <div class="a07-side" id="a07S1" style="left:1000px"><div class="a07-card" id="a07C1"><div class="a07-ph"></div></div><div class="a07-name" id="a07N1"></div></div>
+<!-- ===== HTML A07 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A07 (début) =====
+function a07Duel(t,o){
+  document.getElementById('a07P').innerHTML='<b>Même demande</b> · '+o.prompt;
+  [o.a,o.b].forEach((n,i)=>document.getElementById('a07N'+i).textContent=n);
+  const w=o.winner, v=o.verdictAt!=null?o.verdictAt:t+2.2;
+  const badge=document.createElement('div'); badge.className='a07-win'; badge.id='a07W'; badge.textContent='Gagnant';
+  document.getElementById('a07S'+w).appendChild(badge);
+  tl.fromTo('#a07P',{xPercent:-50,y:-60,opacity:0},{xPercent:-50,y:0,opacity:1,duration:.5,ease:'back.out(1.6)'},t);
+  tl.fromTo('#a07S0',{x:-220,opacity:0,filter:'blur(14px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.55,ease:'power3.out'},t+.45);
+  tl.fromTo('#a07S1',{x:220,opacity:0,filter:'blur(14px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.55,ease:'power3.out'},t+.45);
+  tl.to('#a07C'+w,{borderColor:'#0201E5',duration:.3},v);
+  tl.to('#a07S'+w,{scale:1.04,duration:.45,ease:'back.out(2)'},v);
+  tl.to('#a07S'+(1-w),{scale:.94,opacity:.4,duration:.45},v);
+  tl.fromTo('#a07W',{scale:0},{scale:1,duration:.4,ease:'back.out(2.6)'},v+.15);
+}
+// ===== JS A07 (fin) =====
+a07Duel(.3,{prompt:'un combat de dessin animé',a:'Outil A',b:'Outil B',winner:0});
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a07-duel']=tl;
+</script></body></html>

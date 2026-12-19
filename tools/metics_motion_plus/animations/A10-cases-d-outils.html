@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A10 cases-d-outils</title>
+<!--
+  FICHE ANIMATION
+  id       : A10
+  nom      : cases-d-outils
+  montre   : des emplacements vides qui se remplissent un par un : ce qu'il manque avant de pouvoir travailler
+  quand    : « pour faire une vidéo, il lui faut des outils », liste de prérequis, ce qui est installé
+  source   : MAVEN · cours Antigravity (youtu.be/U1SeVzpFUeE) · 03:28-03:40
+  fonction : a10Cases(t, {title, items:[nom,...], note})  3 à 5 cases ; durée ≈ 3,5 s
+  ajoutée  : 2026-12-09
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A10 (début) ===== */
+.a10-title{position:absolute;left:0;width:1920px;top:250px;text-align:center;font:900 72px Inter}
+.a10-row{position:absolute;left:0;width:1920px;top:470px;display:flex;justify-content:center;gap:40px}
+.a10-slot{position:relative;width:260px;height:260px;border-radius:34px;border:6px dashed var(--lav)}
+.a10-tile{position:absolute;inset:-6px;border-radius:34px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap;gap:20px;box-shadow:0 26px 60px rgba(70,64,160,.2);font:900 34px Inter}
+.a10-ini{width:96px;height:96px;border-radius:24px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:900 56px Inter}
+.a10-note{position:absolute;left:0;width:1920px;top:820px;text-align:center;font:900 52px Inter;color:var(--blue)}
+/* ===== CSS A10 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a10-cases" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA10" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A10 (début) ===== -->
+  <div class="a10-title" id="a10H"></div>
+  <div class="a10-row" id="a10R"></div>
+  <div class="a10-note" id="a10N"></div>
+<!-- ===== HTML A10 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A10 (début) =====
+function a10Cases(t,o){
+  document.getElementById('a10H').textContent=o.title;
+  document.getElementById('a10N').textContent=o.note;
+  const r=document.getElementById('a10R');
+  o.items.forEach((n,i)=>{const s=document.createElement('div');s.className='a10-slot';s.id='a10S'+i;
+    s.innerHTML='<div class="a10-tile" id="a10T'+i+'"><div class="a10-ini">'+n[0]+'</div>'+n+'</div>';r.appendChild(s);});
+  tl.fromTo('#a10H',{y:40,opacity:0},{y:0,opacity:1,duration:.4},t);
+  o.items.forEach((n,i)=>{
+    tl.fromTo('#a10S'+i,{scale:.7,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(1.7)'},t+.2+i*.08);
+    tl.fromTo('#a10T'+i,{y:-220,opacity:0},{y:0,opacity:1,duration:.4,ease:'back.out(1.6)'},t+1+i*.45);
+  });
+  tl.fromTo('#a10N',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t+1.2+o.items.length*.45);
+}
+// ===== JS A10 (fin) =====
+a10Cases(.2,{title:'Il lui faut des outils',items:['Node','Python','FFmpeg','Moteur audio'],note:'Une phrase, il installe tout'});
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a10-cases']=tl;
+</script></body></html>

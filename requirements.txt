@@ -1,0 +1,8 @@
+python-dotenv
+numpy
+soundfile
+requests
+faster-whisper
+playwright
+google-api-python-client
+google-auth-oauthlib

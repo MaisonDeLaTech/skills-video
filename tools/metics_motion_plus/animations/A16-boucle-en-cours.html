@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A16 boucle-en-cours</title>
+<!--
+  FICHE ANIMATION
+  id       : A16
+  nom      : boucle-en-cours
+  montre   : 3 étapes qui s’allument à tour de rôle en boucle : on voit que ça tourne et que c’est lent
+  quand    : comment un agent travaille (capture, analyse, clic), tout processus répété
+  source   : مدرسة الذكاء الاصطناعي · Muse AI (youtu.be/3etTzTjUZsM) · 18:00-18:09
+  fonction : a16Boucle(t, {title, steps, turns, note})  3 étapes ; durée ≈ 1 + turns × 1,8 s
+  ajoutée  : 2026-12-16
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A16 (début) ===== */
+.a16-title{position:absolute;left:0;width:1920px;top:170px;text-align:center;font:900 68px Inter}
+.a16-step{position:absolute;top:410px;width:380px;height:240px;border-radius:36px;background:#fff;box-shadow:0 24px 56px rgba(70,64,160,.18);border:7px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font:900 54px Inter}
+.a16-step b{font:900 40px Inter;color:#fff;background:var(--blue);border-radius:40px;width:76px;height:76px;display:flex;align-items:center;justify-content:center}
+.a16-arrow{position:absolute;top:490px;width:90px;text-align:center;font:900 70px Inter;color:var(--blue)}
+.a16-note{position:absolute;left:0;width:1920px;top:760px;text-align:center;font:800 50px Inter;color:var(--blue)}
+/* ===== CSS A16 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a16-boucle-en-cours" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<div id="sA16" class="scene clip" data-start="0" data-duration="5" data-track-index="1">
+<!-- ===== HTML A16 (début) ===== -->
+  <div class="a16-title" id="a16T"></div>
+  <div class="a16-step" id="a16S0" style="left:260px"><b>1</b><span></span></div>
+  <div class="a16-arrow" style="left:667px">→</div>
+  <div class="a16-step" id="a16S1" style="left:785px"><b>2</b><span></span></div>
+  <div class="a16-arrow" style="left:1188px">→</div>
+  <div class="a16-step" id="a16S2" style="left:1305px"><b>3</b><span></span></div>
+  <div class="a16-note" id="a16N"></div>
+<!-- ===== HTML A16 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A16 (début) =====
+function a16Boucle(t,o){
+  document.getElementById('a16T').textContent=o.title;
+  document.getElementById('a16N').textContent=o.note;
+  o.steps.forEach((s,i)=>{document.querySelector('#a16S'+i+' span').textContent=s;});
+  tl.fromTo('#a16T',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t);
+  tl.fromTo(['#a16S0','#a16S1','#a16S2'],{y:60,opacity:0},{y:0,opacity:1,duration:.35,stagger:.1},t+.2);
+  tl.fromTo('.a16-arrow',{opacity:0},{opacity:1,duration:.3},t+.5);
+  for(let k=0;k<o.turns*3;k++){
+    const id='#a16S'+(k%3), s=t+.9+k*.6;
+    tl.to(id,{borderColor:'#0201E5',scale:1.07,duration:.18},s);
+    tl.to(id,{borderColor:'#ffffff',scale:1,duration:.18},s+.55);
+  }
+  tl.fromTo('#a16N',{y:30,opacity:0},{y:0,opacity:1,duration:.4},t+.9+1.8);
+}
+// ===== JS A16 (fin) =====
+a16Boucle(.2,{title:'Comment il clique sur ton écran',steps:['Capture','Analyse','Clic'],turns:2,note:'↻ et il recommence à chaque étape'});
+tl.to({}, {duration:.01}, 4.99);
+window.__timelines=window.__timelines||{};window.__timelines['a16-boucle-en-cours']=tl;
+</script></body></html>

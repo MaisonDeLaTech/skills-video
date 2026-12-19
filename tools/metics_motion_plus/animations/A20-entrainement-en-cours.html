@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a20-entrainement-en-cours</title>
+<!--
+  FICHE ANIMATION
+  id       : A20
+  nom      : entrainement-en-cours
+  montre   : Carte sombre « entraînement » : la barre se remplit de 0 à 100 %, les sources lues s'affichent
+  quand    : « il a lu des sites, des livres, des articles… »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 01:04
+  fonction : a20Train(t)  durée ≈ 4.2 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A20, le bloc HTML A20 dans une scène, la fonction JS A20.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A20 (début) ===== */
+.a20-card{position:absolute;left:610px;top:250px;width:700px;height:580px;background:var(--ink);border-radius:48px;box-shadow:0 30px 70px rgba(70,64,160,.3);color:#fff;text-align:center;padding-top:70px}
+.a20-h{font-size:52px;font-weight:800}
+.a20-track{position:absolute;left:70px;top:220px;width:560px;height:30px;border-radius:15px;background:#2a2a45}
+.a20-fill{width:100%;height:100%;border-radius:15px;background:var(--lav);transform-origin:left}
+.a20-src{position:absolute;left:0;width:700px;top:300px;font-size:44px;color:var(--lav);font-weight:700}
+.a20-done{position:absolute;left:150px;top:420px;width:400px;height:90px;border-radius:45px;background:#fff;color:var(--ink);font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* ===== CSS A20 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a20-entrainement-en-cours" data-start="0" data-duration="4.2" data-width="1920" data-height="1080">
+<div id="sA20" class="scene clip" data-start="0" data-duration="4.2" data-track-index="1">
+<!-- ===== HTML A20 (début) ===== -->
+<div id="a20"><div class="a20-card"><div class="a20-h">Entraînement en cours</div><div class="a20-track"><div class="a20-fill"></div></div><div class="a20-src a20-s0">des sites</div><div class="a20-src a20-s1">des livres</div><div class="a20-src a20-s2">des articles</div><div class="a20-src a20-s3">du code</div><div class="a20-done">Terminé ✓</div></div></div>
+<!-- ===== HTML A20 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A20 (début) =====
+function a20Train(t){
+  tl.fromTo('#a20 .a20-card',{y:120,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'},t);
+  tl.fromTo('#a20 .a20-fill',{scaleX:0},{scaleX:1,duration:2.8,ease:'power1.inOut'},t+.4);
+  [0,1,2,3].forEach(function(i){
+    tl.fromTo('#a20 .a20-s'+i,{y:40,opacity:0},{y:0,opacity:1,duration:.25},t+.5+i*.7);
+    if(i<3) tl.to('#a20 .a20-s'+i,{y:-40,opacity:0,duration:.2},t+.95+i*.7);
+  });
+  tl.fromTo('#a20 .a20-done',{scale:0},{scale:1,duration:.4,ease:'back.out(1.8)'},t+3.3);
+}
+// ===== JS A20 (fin) =====
+a20Train(0.1);
+tl.to({}, {duration:.01},4.19);
+window.__timelines=window.__timelines||{};window.__timelines['a20-entrainement-en-cours']=tl;
+</script></body></html>

@@ -1,0 +1,11 @@
+.env
+credentials/
+*.json.bak
+token*.json
+client_secret*.json
+__pycache__/
+.tmp/
+node_modules/
+renders/
+*.mp4
+*.mov

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a35-recap-cartes-empilees</title>
+<!--
+  FICHE ANIMATION
+  id       : A35
+  nom      : recap-cartes-empilees
+  montre   : Résumé : une carte par niveau, chaque nouvelle pousse la précédente derrière, le schéma entrée → sortie s'allume
+  quand    : « on redescend les trois marches »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 07:28-08:16
+  fonction : a35Recap(t)  durée ≈ 5.2 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A35, le bloc HTML A35 dans une scène, la fonction JS A35.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A35 (début) ===== */
+.a35-h{position:absolute;left:0;width:1920px;top:90px;text-align:center;font-size:64px;font-weight:900}
+.a35-card{position:absolute;left:260px;top:240px;width:1400px;height:640px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border:4px solid var(--lav2)}
+.a35-t{position:absolute;left:0;width:1400px;top:60px;text-align:center;font-size:54px;font-weight:900;color:var(--blue)}
+.a35-line{position:absolute;left:220px;top:372px;width:960px;height:8px;background:var(--lav);transform-origin:left}
+.a35-n{position:absolute;top:290px;height:170px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border:4px solid var(--lav);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;text-align:center;padding:10px}
+/* ===== CSS A35 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a35-recap-cartes-empilees" data-start="0" data-duration="5.2" data-width="1920" data-height="1080">
+<div id="sA35" class="scene clip" data-start="0" data-duration="5.2" data-track-index="1">
+<!-- ===== HTML A35 (début) ===== -->
+<div id="a35"><div class="a35-h">En résumé</div><div class="a35-card a35-c0"><div class="a35-t">Niveau 1</div><div class="a35-line"></div><div class="a35-n" style="left:80px;width:280px">Question</div><div class="a35-n" style="left:460px;width:480px">LLM</div><div class="a35-n" style="left:1040px;width:280px">Réponse</div></div><div class="a35-card a35-c1"><div class="a35-t">Niveau 2</div><div class="a35-line"></div><div class="a35-n" style="left:80px;width:280px">Question</div><div class="a35-n" style="left:460px;width:480px">LLM + Agenda</div><div class="a35-n" style="left:1040px;width:280px">Réponse</div></div><div class="a35-card a35-c2"><div class="a35-t">Niveau 3</div><div class="a35-line"></div><div class="a35-n" style="left:80px;width:280px">But</div><div class="a35-n" style="left:460px;width:480px">Réfléchir · Agir · Recommencer</div><div class="a35-n" style="left:1040px;width:280px">Résultat</div></div></div>
+<!-- ===== HTML A35 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A35 (début) =====
+function a35Recap(t){
+  tl.fromTo('#a35 .a35-h',{y:-50,opacity:0},{y:0,opacity:1,duration:.35},t);
+  [0,1,2].forEach(function(i){
+    var s=t+i*1.6;
+    tl.fromTo('#a35 .a35-c'+i,{x:1600,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},s);
+    tl.fromTo('#a35 .a35-c'+i+' .a35-line',{scaleX:0},{scaleX:1,duration:.5},s+.4);
+    tl.fromTo('#a35 .a35-c'+i+' .a35-n',{scale:0},{scale:1,duration:.3,stagger:.15,ease:'back.out(1.6)'},s+.45);
+    if(i<2) tl.to('#a35 .a35-c'+i,{x:-150-(1-i)*0,scale:.9,opacity:.35,duration:.45},s+1.6);
+  });
+}
+// ===== JS A35 (fin) =====
+a35Recap(0.1);
+tl.to({}, {duration:.01},5.19);
+window.__timelines=window.__timelines||{};window.__timelines['a35-recap-cartes-empilees']=tl;
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a18-pilule-de-niveau</title>
+<!--
+  FICHE ANIMATION
+  id       : A18
+  nom      : pilule-de-niveau
+  montre   : Grande pilule en verre qui annonce le niveau, numéro en bleu, reflet qui passe
+  quand    : ouverture d'un chapitre ou d'un niveau
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 00:40 · 02:00 · 04:48
+  fonction : a18Niveau(t)  durée ≈ 3 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A18, le bloc HTML A18 dans une scène, la fonction JS A18.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A18 (début) ===== */
+.a18-pill{position:absolute;left:360px;top:420px;width:1200px;height:240px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:120px;border:3px solid var(--lav2);display:flex;align-items:center;justify-content:center;gap:44px;overflow:hidden}
+.a18-num{width:150px;height:150px;border-radius:50%;background:var(--blue);color:#fff;font-size:80px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.a18-txt{font-size:76px;font-weight:800}
+.a18-shine{position:absolute;top:-60px;left:-200px;width:110px;height:360px;background:var(--lav);opacity:.18;transform:rotate(18deg)}
+/* ===== CSS A18 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a18-pilule-de-niveau" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+<div id="sA18" class="scene clip" data-start="0" data-duration="3" data-track-index="1">
+<!-- ===== HTML A18 (début) ===== -->
+<div id="a18"><div class="a18-pill"><div class="a18-num">1</div><div class="a18-txt">Le LLM</div><div class="a18-shine"></div></div></div>
+<!-- ===== HTML A18 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A18 (début) =====
+function a18Niveau(t){
+  tl.fromTo('#a18 .a18-pill',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.55,ease:'back.out(1.5)'},t);
+  tl.fromTo('#a18 .a18-num',{rotation:-180,scale:0},{rotation:0,scale:1,duration:.6,ease:'back.out(1.7)'},t+.2);
+  tl.fromTo('#a18 .a18-txt',{x:80,opacity:0},{x:0,opacity:1,duration:.45,ease:'power3.out'},t+.4);
+  tl.fromTo('#a18 .a18-shine',{x:0},{x:1600,duration:.9,ease:'power2.inOut'},t+1);
+}
+// ===== JS A18 (fin) =====
+a18Niveau(0.1);
+tl.to({}, {duration:.01},2.99);
+window.__timelines=window.__timelines||{};window.__timelines['a18-pilule-de-niveau']=tl;
+</script></body></html>

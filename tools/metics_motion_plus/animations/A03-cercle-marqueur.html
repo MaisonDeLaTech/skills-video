@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A03 cercle-marqueur</title>
+<!--
+  FICHE ANIMATION
+  id       : A03
+  nom      : cercle-marqueur
+  montre   : un cercle au marqueur + flèche courbe + étiquette pour pointer un élément précis à l'écran
+  quand    : démo d'écran, « clique ici », « regarde ça », mettre en avant un bouton/logo/option
+  source   : Mo.D « How I Edit Videos for Free with Google Antigravity », 08:42-08:46
+             planche : .tmp/anims/mod-cercle-rouge/planche.jpg
+  fonction : a03Cercle(t, {cx, cy, r, labelX, labelY, text, color})  durée ≈ 1,6 s
+             coordonnées en px dans le canvas 1920x1080. color = 'blue'|'green'|'red'|'blue' (par défaut, au style Metics)
+  ajoutée  : 2026-12-02
+  Règles   : le cercle ne touche jamais le texte autour ; la flèche part de l'étiquette vers le bord du cercle ;
+             utilisable au-dessus d'une image/capture (classe parent position:relative). Pas au-dessus d'une <video> (piège du gabarit).
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A03 (début) ===== */
+.a03-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.a03-circle{fill:none;stroke-width:9;stroke-linecap:round}
+.a03-arrow{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.a03-head{stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.a03-label{position:absolute;padding:14px 26px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(70,64,160,.22);font:900 36px Inter;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;transform-origin:50% 50%}
+.a03-label.blue{color:var(--blue)}
+.a03-label.green{color:var(--green)}
+.a03-label.red{color:var(--red)}
+.a03-target-demo{position:absolute;left:810px;top:420px;width:300px;height:240px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font:900 54px Inter;color:var(--blue);letter-spacing:-.03em}
+/* ===== CSS A03 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a03-cercle" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+<div id="sA03" class="scene clip" data-start="0" data-duration="3" data-track-index="1">
+<!-- ===== HTML A03 (début) ===== -->
+  <!-- cible de démo : à remplacer par la capture dans un vrai projet -->
+  <div class="a03-target-demo">Antigravity</div>
+  <svg class="a03-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <circle id="a03Circle" class="a03-circle" cx="960" cy="540" r="180" pathLength="100" stroke="#0201E5"/>
+    <path id="a03Arrow" class="a03-arrow" d="" stroke="#0201E5"/>
+    <polyline id="a03Head" class="a03-head" points="" stroke="#0201E5"/>
+  </svg>
+  <div class="a03-label blue" id="a03Label">INSTALLE-LE</div>
+<!-- ===== HTML A03 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A03 (début) =====
+// opts = {cx, cy, r, labelX, labelY, text, color}
+// (cx,cy) centre du cercle, r rayon, (labelX,labelY) position de l'étiquette, text contenu, color 'blue'|'green'|'red'
+function a03Cercle(t, opts){
+  const c = document.getElementById('a03Circle');
+  const a = document.getElementById('a03Arrow');
+  const h = document.getElementById('a03Head');
+  const l = document.getElementById('a03Label');
+  const COL = {blue:'#0201E5', green:'#22B356', red:'#E5484D'};
+  const col = COL[opts.color] || COL.blue;
+  c.setAttribute('cx', opts.cx); c.setAttribute('cy', opts.cy); c.setAttribute('r', opts.r);
+  c.setAttribute('stroke', col); a.setAttribute('stroke', col); h.setAttribute('stroke', col);
+  // flèche de l'étiquette vers le bord du cercle (point le plus proche)
+  const dx = opts.cx - opts.labelX, dy = opts.cy - opts.labelY;
+  const dist = Math.hypot(dx, dy);
+  const tipX = opts.cx - dx/dist * (opts.r + 14);
+  const tipY = opts.cy - dy/dist * (opts.r + 14);
+  const midX = (opts.labelX + tipX)/2 + (-dy/dist)*80;
+  const midY = (opts.labelY + tipY)/2 + ( dx/dist)*80;
+  a.setAttribute('d', `M ${opts.labelX} ${opts.labelY} Q ${midX} ${midY} ${tipX} ${tipY}`);
+  // pointe de flèche (2 petits segments)
+  const ang = Math.atan2(tipY - midY, tipX - midX);
+  const sz = 28;
+  const p1x = tipX - sz*Math.cos(ang - Math.PI/7), p1y = tipY - sz*Math.sin(ang - Math.PI/7);
+  const p2x = tipX - sz*Math.cos(ang + Math.PI/7), p2y = tipY - sz*Math.sin(ang + Math.PI/7);
+  h.setAttribute('points', `${p1x},${p1y} ${tipX},${tipY} ${p2x},${p2y}`);
+  l.className = 'a03-label ' + (opts.color||'blue');
+  l.textContent = opts.text;
+  l.style.left = (opts.labelX - 150)+'px';
+  l.style.top  = (opts.labelY - 32)+'px';
+  // anim : cercle qui se dessine « à la main » (dashoffset), puis flèche, puis étiquette
+  const circ = 2*Math.PI*opts.r;
+  gsap.set(c, {strokeDasharray: circ, strokeDashoffset: circ, rotate:-18, transformOrigin:`${opts.cx}px ${opts.cy}px`});
+  tl.to(c, {strokeDashoffset: 0, duration:.55, ease:'power2.inOut'}, t);
+  const al = a.getTotalLength();
+  gsap.set(a, {strokeDasharray: al, strokeDashoffset: al});
+  tl.to(a, {strokeDashoffset: 0, duration:.3, ease:'power2.out'}, t + .5);
+  gsap.set(h, {opacity:0});
+  tl.to(h, {opacity:1, duration:.08, ease:'power2.out'}, t + .78);
+  tl.fromTo(l, {scale:0, rotation:-10, opacity:0}, {scale:1, rotation:-3, opacity:1, duration:.4, ease:'back.out(2.2)'}, t + .3);
+  tl.to(l, {scale:1.06, duration:.3, yoyo:true, repeat:1, ease:'sine.inOut'}, t + .9);
+}
+// ===== JS A03 (fin) =====
+a03Cercle(.3, {cx:960, cy:540, r:200, labelX:640, labelY:860, text:'INSTALLE-LE', color:'blue'});
+tl.to({}, {duration:.01}, 2.99);
+window.__timelines=window.__timelines||{};window.__timelines['a03-cercle']=tl;
+</script></body></html>

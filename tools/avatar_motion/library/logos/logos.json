@@ -1,0 +1,226 @@
+{
+  "whatsapp": {
+    "file": "whatsapp.jpg",
+    "source": "zaki"
+  },
+  "x": {
+    "file": "x.jpg",
+    "source": "zaki"
+  },
+  "after-effects": {
+    "file": "after-effects.png",
+    "source": "zaki"
+  },
+  "chatgpt": {
+    "file": "chatgpt.png",
+    "source": "zaki"
+  },
+  "chatgpt-png": {
+    "file": "chatgpt-png.png",
+    "source": "zaki"
+  },
+  "claude": {
+    "file": "claude.png",
+    "source": "zaki"
+  },
+  "claude-code": {
+    "file": "claude-code.png",
+    "source": "zaki"
+  },
+  "cursor": {
+    "file": "cursor.png",
+    "source": "zaki"
+  },
+  "deepseek": {
+    "file": "deepseek.jpg",
+    "source": "zaki"
+  },
+  "google": {
+    "file": "google.jpg",
+    "source": "zaki"
+  },
+  "elevenlabs": {
+    "file": "elevenlabs.jpg",
+    "source": "zaki"
+  },
+  "gemini-2": {
+    "file": "gemini-2.png",
+    "source": "zaki"
+  },
+  "gemini": {
+    "file": "gemini.png",
+    "source": "zaki"
+  },
+  "gmail": {
+    "file": "gmail.jpg",
+    "source": "zaki"
+  },
+  "google-jpg": {
+    "file": "google-jpg.jpg",
+    "source": "zaki"
+  },
+  "google-maps": {
+    "file": "google-maps.jpg",
+    "source": "zaki"
+  },
+  "grok": {
+    "file": "grok.png",
+    "source": "zaki"
+  },
+  "grok-png": {
+    "file": "grok-png.png",
+    "source": "zaki"
+  },
+  "instagram": {
+    "file": "instagram.jpg",
+    "source": "zaki"
+  },
+  "kimi": {
+    "file": "kimi.png",
+    "source": "zaki"
+  },
+  "messenger": {
+    "file": "messenger.jpg",
+    "source": "zaki"
+  },
+  "midjourney": {
+    "file": "midjourney.jpg",
+    "source": "zaki"
+  },
+  "mistral": {
+    "file": "mistral.jpg",
+    "source": "zaki"
+  },
+  "perplexity": {
+    "file": "perplexity.jpg",
+    "source": "zaki"
+  },
+  "genspark": {
+    "file": "genspark.png",
+    "source": "zaki"
+  },
+  "suno": {
+    "file": "suno.jpg",
+    "source": "zaki"
+  },
+  "tiktok": {
+    "file": "tiktok.jpg",
+    "source": "zaki"
+  },
+  "whatsapp-jpg": {
+    "file": "whatsapp-jpg.jpg",
+    "source": "zaki"
+  },
+  "x-jpg": {
+    "file": "x-jpg.jpg",
+    "source": "zaki"
+  },
+  "meta": {
+    "file": "meta.svg",
+    "source": "simpleicons"
+  },
+  "apple": {
+    "file": "apple.svg",
+    "source": "simpleicons"
+  },
+  "linkedin": {
+    "file": "linkedin.svg",
+    "source": "claude"
+  },
+  "atlassian": {
+    "file": "atlassian.svg",
+    "source": "simpleicons"
+  },
+  "jira": {
+    "file": "jira.svg",
+    "source": "simpleicons"
+  },
+  "trello": {
+    "file": "trello.svg",
+    "source": "simpleicons"
+  },
+  "ffmpeg": {
+    "file": "ffmpeg.svg",
+    "source": "simpleicons"
+  },
+  "googlegemini": {
+    "file": "googlegemini.svg",
+    "source": "simpleicons"
+  },
+  "qwen": {
+    "file": "qwen.svg",
+    "source": "simpleicons"
+  },
+  "github": {
+    "file": "github.svg",
+    "source": "simpleicons"
+  },
+  "googlesearchconsole": {
+    "file": "googlesearchconsole.svg",
+    "source": "simpleicons"
+  },
+  "googleads": {
+    "file": "googleads.svg",
+    "source": "simpleicons"
+  },
+  "pagespeedinsights": {
+    "file": "pagespeedinsights.svg",
+    "source": "simpleicons"
+  },
+  "wordpress": {
+    "file": "wordpress.svg",
+    "source": "simpleicons"
+  },
+  "yoast": {
+    "file": "yoast.svg",
+    "source": "simpleicons"
+  },
+  "googlemaps": {
+    "file": "googlemaps.svg",
+    "source": "simpleicons"
+  },
+  "googlechrome": {
+    "file": "googlechrome.svg",
+    "source": "simpleicons"
+  },
+  "semrush": {
+    "file": "semrush.svg",
+    "source": "simpleicons"
+  },
+  "intercom": {
+    "file": "intercom.svg",
+    "source": "simpleicons"
+  },
+  "anthropic": {
+    "file": "anthropic.svg",
+    "source": "simpleicons"
+  },
+  "threedotjs": {
+    "file": "threedotjs.svg",
+    "source": "simpleicons"
+  },
+  "firefox": {
+    "file": "firefox.svg",
+    "source": "simpleicons"
+  },
+  "safari": {
+    "file": "safari.svg",
+    "source": "simpleicons"
+  },
+  "minimax": {
+    "file": "minimax.svg",
+    "source": "simpleicons"
+  },
+  "duolingo": {
+    "file": "duolingo.svg",
+    "source": "simpleicons"
+  },
+  "cnn": {
+    "file": "cnn.svg",
+    "source": "simpleicons"
+  },
+  "posthog": {
+    "file": "posthog.svg",
+    "source": "simpleicons"
+  }
+}

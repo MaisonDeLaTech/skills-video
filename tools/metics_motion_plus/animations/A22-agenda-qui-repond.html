@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a22-agenda-qui-repond</title>
+<!--
+  FICHE ANIMATION
+  id       : A22
+  nom      : agenda-qui-repond
+  montre   : Une semaine d'agenda se remplit, un rendez-vous s'allume et la réponse sort
+  quand    : « il va d'abord regarder dans mon agenda »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 02:12-02:44
+  fonction : a22Agenda(t)  durée ≈ 4 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A22, le bloc HTML A22 dans une scène, la fonction JS A22.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A22 (début) ===== */
+.a22-cal{position:absolute;left:360px;top:150px;width:1200px;height:640px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18)}
+.a22-d{position:absolute;top:40px;width:200px;text-align:center;font-size:40px;font-weight:800;color:var(--lav)}
+.a22-ev{position:absolute;width:200px;height:100px;border-radius:18px;background:var(--lav2)}
+.a22-hit{position:absolute;left:765px;top:390px;width:200px;height:110px;border-radius:18px;background:var(--blue);color:#fff;font-size:30px;font-weight:800;text-align:center;padding-top:18px}
+.a22-ans{position:absolute;left:660px;top:840px;width:600px;height:120px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:60px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:var(--blue)}
+/* ===== CSS A22 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a22-agenda-qui-repond" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA22" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A22 (début) ===== -->
+<div id="a22"><div class="a22-cal"><div class="a22-d" style="left:45px">Lun</div><div class="a22-d" style="left:275px">Mar</div><div class="a22-d" style="left:505px">Mer</div><div class="a22-d" style="left:735px">Jeu</div><div class="a22-d" style="left:965px">Ven</div><div class="a22-ev" style="left:45px;top:120px"></div><div class="a22-ev" style="left:45px;top:370px"></div><div class="a22-ev" style="left:275px;top:245px"></div><div class="a22-ev" style="left:505px;top:120px"></div><div class="a22-ev" style="left:505px;top:495px"></div><div class="a22-ev" style="left:735px;top:245px"></div><div class="a22-ev" style="left:965px;top:370px"></div><div class="a22-ev" style="left:275px;top:495px"></div><div class="a22-ev" style="left:965px;top:120px"></div></div><div class="a22-hit">14:00<br>Julien</div><div class="a22-ans">Jeudi à 14 heures</div></div>
+<!-- ===== HTML A22 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A22 (début) =====
+function a22Agenda(t){
+  tl.fromTo('#a22 .a22-cal',{y:100,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'},t);
+  tl.fromTo('#a22 .a22-ev',{scale:0},{scale:1,duration:.3,stagger:.08,ease:'back.out(1.6)'},t+.4);
+  tl.fromTo('#a22 .a22-hit',{scale:0},{scale:1,duration:.45,ease:'back.out(2)'},t+1.7);
+  tl.to('#a22 .a22-hit',{scale:1.15,duration:.2,yoyo:true,repeat:1},t+2.2);
+  tl.fromTo('#a22 .a22-ans',{y:80,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},t+2.7);
+}
+// ===== JS A22 (fin) =====
+a22Agenda(0.1);
+tl.to({}, {duration:.01},3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a22-agenda-qui-repond']=tl;
+</script></body></html>

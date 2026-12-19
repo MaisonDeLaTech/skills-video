@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a28-carte-definition</title>
+<!--
+  FICHE ANIMATION
+  id       : A28
+  nom      : carte-definition
+  montre   : Carte de définition : le terme, puis la phrase mot par mot, les icônes d'exemple surgissent aux coins
+  quand    : définir un mot : « RAG, ça veut dire… »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 03:32-03:40
+  fonction : a28Def(t)  durée ≈ 4 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A28, le bloc HTML A28 dans une scène, la fonction JS A28.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A28 (début) ===== */
+.a28-card{position:absolute;left:360px;top:260px;width:1200px;height:560px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);padding:70px;text-align:center}
+.a28-t{font-size:58px;font-weight:900;color:var(--blue);margin-bottom:60px}
+.a28-p{font-size:56px;line-height:1.55;font-weight:600}
+.a28-w{display:inline-block;margin:0 9px}
+.a28-i{position:absolute;width:170px;height:170px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:var(--blue)}
+/* ===== CSS A28 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a28-carte-definition" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA28" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A28 (début) ===== -->
+<div id="a28"><div class="a28-card"><div class="a28-t">Retrieval Augmented Generation (RAG)</div><div class="a28-p"><span class="a28-w">Aller</span> <span class="a28-w">chercher</span> <span class="a28-w">l'information</span> <span class="a28-w">avant</span> <span class="a28-w">de</span> <span class="a28-w">répondre.</span> </div></div><div class="a28-i" style="left:280px;top:180px">Agenda</div><div class="a28-i" style="left:1470px;top:730px">Cahier</div></div>
+<!-- ===== HTML A28 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A28 (début) =====
+function a28Def(t){
+  tl.fromTo('#a28 .a28-card',{y:100,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'},t);
+  tl.fromTo('#a28 .a28-w',{y:30,opacity:0},{y:0,opacity:1,duration:.25,stagger:.18},t+.6);
+  tl.fromTo('#a28 .a28-i',{scale:0,rotation:-25},{scale:1,rotation:0,duration:.45,stagger:.3,ease:'back.out(2)'},t+2.1);
+}
+// ===== JS A28 (fin) =====
+a28Def(0.1);
+tl.to({}, {duration:.01},3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a28-carte-definition']=tl;
+</script></body></html>

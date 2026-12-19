@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a19-orbite-de-logos</title>
+<!--
+  FICHE ANIMATION
+  id       : A19
+  nom      : orbite-de-logos
+  montre   : Un cerveau (le modèle) au centre, les produits qui tournent autour sur des cercles
+  quand    : « derrière chacun d'eux il y a… »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 00:44-00:50
+  fonction : a19Orbite(t)  durée ≈ 4 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A19, le bloc HTML A19 dans une scène, la fonction JS A19.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A19 (début) ===== */
+.a19-c{position:absolute;border:3px solid var(--lav);border-radius:50%;left:560px;top:140px;width:800px;height:800px}
+.a19-c2{left:700px;top:280px;width:520px;height:520px;border-color:var(--lav2)}
+.a19-hub{position:absolute;left:830px;top:410px;width:260px;height:260px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-size:74px;font-weight:900;color:var(--blue)}
+.a19-rot{position:absolute;left:960px;top:540px;width:0;height:0}
+.a19-sat{position:absolute;width:200px;height:110px;margin:-55px 0 0 -100px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:55px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700}
+/* ===== CSS A19 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a19-orbite-de-logos" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA19" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A19 (début) ===== -->
+<div id="a19"><div class="a19-c"></div><div class="a19-c a19-c2"></div><div class="a19-hub">LLM</div><div class="a19-rot"><div class="a19-sat" style="left:0px;top:-400px">ChatGPT</div><div class="a19-sat" style="left:400px;top:0px">Claude</div><div class="a19-sat" style="left:0px;top:400px">Gemini</div><div class="a19-sat" style="left:-400px;top:0px">Mistral</div></div></div>
+<!-- ===== HTML A19 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A19 (début) =====
+function a19Orbite(t){
+  tl.fromTo('#a19 .a19-hub',{scale:0},{scale:1,duration:.5,ease:'back.out(1.7)'},t);
+  tl.fromTo('#a19 .a19-c',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.7,stagger:.12,ease:'power3.out'},t+.2);
+  tl.fromTo('#a19 .a19-sat',{scale:0},{scale:1,duration:.4,stagger:.18,ease:'back.out(1.8)'},t+.5);
+  tl.fromTo('#a19 .a19-rot',{rotation:0},{rotation:45,duration:3.4,ease:'none'},t+.5);
+  tl.fromTo('#a19 .a19-sat',{rotation:0},{rotation:-45,duration:3.4,ease:'none'},t+.5);
+}
+// ===== JS A19 (fin) =====
+a19Orbite(0.1);
+tl.to({}, {duration:.01},3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a19-orbite-de-logos']=tl;
+</script></body></html>

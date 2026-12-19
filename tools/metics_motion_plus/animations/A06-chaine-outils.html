@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A06 chaine-outils</title>
+<!--
+  FICHE ANIMATION
+  id       : A06
+  nom      : chaine-outils
+  montre   : comment des outils s'enchaînent. Une tuile arrive, reçoit une pastille ✓ (prête), puis une flèche se trace
+             vers la suivante qui arrive à son tour, et ainsi de suite ; la dernière tuile est en bleu (le résultat)
+  quand    : « on branche X sur Y, puis Z », pipeline, « l'IA lit… puis écrit… puis rend… », A → B → C
+  source   : Goretska AI « How I Make ANY Style of Viral 3D Shorts with Antigravity for Free », 20:13-20:19
+             planche : .tmp/anims/goretska-chaine/planche.jpg
+  fonction : a06Chaine(t, items)  items = [{icon:'globe'|'video'|'rocket'|'mic'|'doc'|'film'|'spark', label, at}]
+             at = temps absolu où l'outil est dit (sinon t + i*1.2)
+  ajoutée  : 2026-12-03
+  Règles   : 3 ou 4 tuiles ; labels 1-2 mots ; la coche ✓ seulement sur la 1re tuile (le point de départ prêt)
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#148A3C;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A06 (début) ===== */
+.a06-row{position:absolute;left:0;right:0;top:400px;display:flex;justify-content:center;align-items:center}
+.a06-tile{position:relative;width:250px;height:250px;border-radius:30px;background:#fff;
+  box-shadow:0 30px 70px rgba(70,64,160,.18),0 4px 14px rgba(70,64,160,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.a06-tile svg{width:88px;height:88px;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.a06-tile.last{background:var(--blue)}
+.a06-tile.last svg{stroke:#fff}
+.a06-tile.last .a06-lab{color:#fff}
+.a06-lab{font:800 30px Inter;letter-spacing:-.01em;text-align:center}
+.a06-ok{position:absolute;right:-16px;top:-16px;width:52px;height:52px;border-radius:50%;background:var(--green);
+  box-shadow:0 8px 20px rgba(20,138,60,.35);display:flex;align-items:center;justify-content:center}
+.a06-ok svg{width:26px;height:26px;stroke:#fff;stroke-width:4}
+.a06-arrow{width:150px;height:40px;margin:0 6px}
+.a06-arrow path{stroke:var(--lav);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* ===== CSS A06 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a06-chaine" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<div id="sA06" class="scene clip" data-start="0" data-duration="5" data-track-index="1">
+<!-- ===== HTML A06 (début) ===== -->
+  <div class="a06-row" id="a06Row"></div>
+<!-- ===== HTML A06 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A06 (début) =====
+const A06_ICONS={
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+  video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
+  rocket:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-5 5.5-9 13-9 0 7.5-4 11.5-9 13z"/><circle cx="15" cy="9" r="1.6"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/>',
+  spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'
+};
+function a06Chaine(t, items){
+  const row=document.getElementById('a06Row');
+  items.forEach((it,i)=>{
+    if(i>0){
+      const a=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      a.setAttribute('viewBox','0 0 150 40'); a.setAttribute('class','a06-arrow'); a.id='a06A'+i;
+      a.innerHTML='<path d="M8 20h126M118 8l16 12-16 12"/>'; row.appendChild(a);
+    }
+    const d=document.createElement('div'); d.className='a06-tile'+(i===items.length-1?' last':''); d.id='a06T'+i;
+    d.innerHTML=`<svg viewBox="0 0 24 24">${A06_ICONS[it.icon]||A06_ICONS.spark}</svg><div class="a06-lab">${it.label}</div>`+
+      (i===0?'<div class="a06-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>':'');
+    row.appendChild(d);
+  });
+  items.forEach((it,i)=>{
+    const at=(it.at!=null)?it.at:t+i*1.2;
+    if(i>0){
+      const p=document.querySelectorAll('#a06A'+i+' path')[0];
+      gsap.set(p,{strokeDasharray:200,strokeDashoffset:200});
+      tl.to(p,{strokeDashoffset:0,duration:.35,ease:'power2.out'},at-.35);
+    }
+    tl.fromTo('#a06T'+i,{x:-40,scale:.8,opacity:0,filter:'blur(12px)'},{x:0,scale:1,opacity:1,filter:'blur(0px)',duration:.5,ease:'back.out(1.7)'},at);
+    if(i===0) tl.fromTo('#a06T0 .a06-ok',{scale:0,rotation:-90},{scale:1,rotation:0,duration:.35,ease:'back.out(2.6)'},at+.6);
+  });
+}
+// ===== JS A06 (fin) =====
+a06Chaine(.3,[
+  {icon:'film',label:'3 références'},
+  {icon:'doc',label:'STYLE.md'},
+  {icon:'rocket',label:'Antigravity'},
+  {icon:'video',label:'Ta vidéo'},
+]);
+tl.to({}, {duration:.01}, 4.99);
+window.__timelines=window.__timelines||{};window.__timelines['a06-chaine']=tl;
+</script></body></html>

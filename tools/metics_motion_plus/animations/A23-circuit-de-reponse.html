@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a23-circuit-de-reponse</title>
+<!--
+  FICHE ANIMATION
+  id       : A23
+  nom      : circuit-de-reponse
+  montre   : La question part, passe par le modèle et l'agenda, revient en réponse ; une étiquette nomme la logique
+  quand    : montrer le trajet d'une demande : question, outil, réponse
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 02:44-02:52
+  fonction : a23Circuit(t)  durée ≈ 4.3 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A23, le bloc HTML A23 dans une scène, la fonction JS A23.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A23 (début) ===== */
+.a23-n{position:absolute;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;text-align:center}
+.a23-q{left:660px;top:150px;width:600px;height:130px}
+.a23-m{left:240px;top:460px;width:420px;height:200px;background:var(--ink);color:#fff}
+.a23-o{left:1260px;top:460px;width:420px;height:200px}
+.a23-r{left:660px;top:850px;width:600px;height:130px}
+.a23-svg{position:absolute;left:0;top:0}
+.a23-dot{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:var(--blue)}
+.a23-tag{position:absolute;left:760px;top:505px;width:400px;height:110px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:55px;color:var(--blue);font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* ===== CSS A23 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a23-circuit-de-reponse" data-start="0" data-duration="4.3" data-width="1920" data-height="1080">
+<div id="sA23" class="scene clip" data-start="0" data-duration="4.3" data-track-index="1">
+<!-- ===== HTML A23 (début) ===== -->
+<div id="a23"><svg class="a23-svg" width="1920" height="1080" fill="none" stroke="#9C96EE" stroke-width="5">
+<path pathLength="1" stroke-dasharray="1" d="M660 215 H450 V460"/><path pathLength="1" stroke-dasharray="1" d="M450 660 V915 H660"/>
+<path pathLength="1" stroke-dasharray="1" d="M1260 915 H1470 V660"/><path pathLength="1" stroke-dasharray="1" d="M1470 460 V215 H1260"/></svg>
+<div class="a23-n a23-q">La question</div><div class="a23-n a23-m">Le modèle</div><div class="a23-n a23-o">L'agenda</div><div class="a23-n a23-r">La réponse</div>
+<div class="a23-dot"></div><div class="a23-tag">+ Ta consigne</div></div>
+<!-- ===== HTML A23 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A23 (début) =====
+function a23Circuit(t){
+  tl.fromTo('#a23 .a23-n',{scale:0},{scale:1,duration:.4,stagger:.1,ease:'back.out(1.5)'},t);
+  tl.fromTo('#a23 path',{strokeDashoffset:1},{strokeDashoffset:0,duration:.5,stagger:.2,ease:'none'},t+.4);
+  tl.fromTo('#a23 .a23-dot',{x:660,y:215,opacity:0},{opacity:1,duration:.1},t+1.4);
+  [[450,215],[450,560],[450,915],[960,915],[1470,915],[1470,560],[1470,215],[1260,215]].forEach(function(p,i){
+    tl.to('#a23 .a23-dot',{x:p[0],y:p[1],duration:.22,ease:'none'},t+1.5+i*.22);
+  });
+  tl.fromTo('#a23 .a23-tag',{y:50,opacity:0},{y:0,opacity:1,duration:.4},t+3.3);
+}
+// ===== JS A23 (fin) =====
+a23Circuit(0.1);
+tl.to({}, {duration:.01},4.29);
+window.__timelines=window.__timelines||{};window.__timelines['a23-circuit-de-reponse']=tl;
+</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a24-etapes-qu-on-ajoute</title>
+<!--
+  FICHE ANIMATION
+  id       : A24
+  nom      : etapes-qu-on-ajoute
+  montre   : Le curseur ajoute les outils un par un, la ligne du workflow s'allonge
+  quand    : « on ajoute une étape, puis une autre »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 02:56-03:16
+  fonction : a24Ajout(t)  durée ≈ 4.2 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A24, le bloc HTML A24 dans une scène, la fonction JS A24.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A24 (début) ===== */
+.a24-t{position:absolute;top:390px;width:240px;height:240px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:var(--blue)}
+.a24-line{position:absolute;left:330px;top:700px;width:1260px;height:10px;border-radius:5px;background:var(--blue);transform-origin:left}
+.a24-lbl{position:absolute;left:330px;top:740px;font-size:40px;font-weight:700;color:var(--lav)}
+.a24-plus{position:absolute;top:320px;width:130px;height:70px;border-radius:35px;background:var(--ink);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.a24-cur{position:absolute;left:0;top:0;width:0;height:0;border-left:44px solid var(--ink);border-top:26px solid transparent;border-bottom:26px solid transparent}
+/* ===== CSS A24 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a24-etapes-qu-on-ajoute" data-start="0" data-duration="4.2" data-width="1920" data-height="1080">
+<div id="sA24" class="scene clip" data-start="0" data-duration="4.2" data-track-index="1">
+<!-- ===== HTML A24 (début) ===== -->
+<div id="a24"><div class="a24-t a24-t0" style="left:330px">IA</div><div class="a24-t a24-t1" style="left:670px">Agenda</div><div class="a24-t a24-t2" style="left:1010px">Maps</div><div class="a24-t a24-t3" style="left:1350px">Voix</div><div class="a24-plus a24-p1" style="left:725px">+ 1</div><div class="a24-plus a24-p2" style="left:1065px">+ 1</div><div class="a24-plus a24-p3" style="left:1405px">+ 1</div><div class="a24-line"></div><div class="a24-lbl">Workflow IA</div><div class="a24-cur"></div></div>
+<!-- ===== HTML A24 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A24 (début) =====
+function a24Ajout(t){
+  tl.fromTo('#a24 .a24-t0',{scale:0},{scale:1,duration:.4,ease:'back.out(1.7)'},t);
+  tl.fromTo('#a24 .a24-line',{scaleX:0},{scaleX:.19,duration:.4},t+.2);
+  tl.fromTo('#a24 .a24-cur',{x:1700,y:950,rotation:-120},{x:500,y:560,duration:.5},t+.3);
+  [1,2,3].forEach(function(i){
+    var s=t+.4+i*.8;
+    tl.to('#a24 .a24-cur',{x:450+i*340,y:560,duration:.35,ease:'power2.inOut'},s);
+    tl.fromTo('#a24 .a24-t'+i,{scale:0},{scale:1,duration:.4,ease:'back.out(1.9)'},s+.35);
+    tl.fromTo('#a24 .a24-p'+i,{y:30,opacity:0},{y:0,opacity:1,duration:.25},s+.35);
+    tl.to('#a24 .a24-p'+i,{opacity:0,duration:.2},s+.9);
+    tl.to('#a24 .a24-line',{scaleX:[.19,.46,.73,1][i],duration:.35},s+.35);
+  });
+}
+// ===== JS A24 (fin) =====
+a24Ajout(0.1);
+tl.to({}, {duration:.01},4.19);
+window.__timelines=window.__timelines||{};window.__timelines['a24-etapes-qu-on-ajoute']=tl;
+</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A14 bon-ou-mauvais</title>
+<!--
+  FICHE ANIMATION
+  id       : A14
+  nom      : bon-ou-mauvais
+  montre   : deux réglages côte à côte : le mauvais arrive avec ✕ rouge, puis le bon avec ✓ vert qui prend le dessus
+  quand    : conseil « ne fais pas X, fais Y » (fréquence, réglage, habitude)
+  source   : مدرسة الذكاء الاصطناعي · Muse AI (youtu.be/3etTzTjUZsM) · 14:41-14:43
+  fonction : a14Choix(t, {title, bad:{h,s,tag}, good:{h,s,tag}, goodAt})  goodAt = délai en s avant le bon ; durée ≈ 2,5 s
+  ajoutée  : 2026-12-16
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A14 (début) ===== */
+.a14-title{position:absolute;left:0;width:1920px;top:150px;text-align:center;font:900 68px Inter}
+.a14-opt{position:absolute;top:330px;width:620px;height:460px;border-radius:40px;background:#fff;box-shadow:0 24px 56px rgba(70,64,160,.18);border:6px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;padding:0 30px}
+.a14-bad{left:280px} .a14-good{left:1020px}
+.a14-h{font:900 66px Inter} .a14-s{font:600 40px Inter;color:#6A6A80}
+.a14-tag{font:800 40px Inter;border-radius:18px;padding:16px 30px}
+.a14-bad .a14-tag{background:#FDECEC;color:var(--red)} .a14-good .a14-tag{background:#E6F7EC;color:#17753A}
+/* ===== CSS A14 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a14-bon-ou-mauvais" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA14" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A14 (début) ===== -->
+  <div class="a14-title" id="a14T"></div>
+  <div class="a14-opt a14-bad" id="a14B"><div class="a14-h"></div><div class="a14-s"></div><div class="a14-tag"></div></div>
+  <div class="a14-opt a14-good" id="a14G"><div class="a14-h"></div><div class="a14-s"></div><div class="a14-tag"></div></div>
+<!-- ===== HTML A14 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A14 (début) =====
+function a14Choix(t,o){
+  document.getElementById('a14T').textContent=o.title;
+  [['a14B',o.bad,'✕ '],['a14G',o.good,'✓ ']].forEach(([id,d,m])=>{
+    const c=document.getElementById(id).children; c[0].textContent=d.h; c[1].textContent=d.s; c[2].textContent=m+d.tag;
+  });
+  const g=t+(o.goodAt||1.1);
+  tl.fromTo('#a14T',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t);
+  tl.fromTo('#a14B',{y:60,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},t+.3);
+  tl.fromTo('#a14G',{y:60,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},g);
+  tl.to('#a14G',{borderColor:'#22B356',scale:1.05,duration:.3,ease:'back.out(2)'},g+.45);
+  tl.to('#a14B',{opacity:.45,scale:.95,duration:.3},g+.45);
+}
+// ===== JS A14 (fin) =====
+a14Choix(.2,{title:'Tâches automatiques',bad:{h:'Toutes les heures',s:'24 relances par jour',tag:'vide tes tokens'},good:{h:'Une fois par jour',s:'le matin à 9 h',tag:'économe'}});
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a14-bon-ou-mauvais']=tl;
+</script></body></html>

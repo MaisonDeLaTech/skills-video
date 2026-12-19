@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>__TITLE__</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"JBM";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800}
+@font-face{font-family:"ISerif";src:url("assets/fonts/InstrumentSerif.woff2") format("woff2");font-weight:400}
+:root{--blue:__ACCENT__;--ink:#121418;--gray:#8C9099;--line:#E6E7EC;--soft:#EEF2FD}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+.grid{position:absolute;inset:-60px;background-image:linear-gradient(#DADADD 2px,transparent 2px),linear-gradient(90deg,#DADADD 2px,transparent 2px);background-size:72px 72px}
+.tile{width:130px;height:130px;border-radius:30px;background:#fff;border:1.5px solid #E4E6EB;box-shadow:0 14px 30px rgba(25,35,80,.08);display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;inset:0}
+/* sous-titres (haut par défaut ; .bottom pour le format « épuré ») */
+#caps{position:absolute;left:40px;right:40px;top:200px;height:200px;z-index:20}
+#caps.bottom{top:auto;bottom:150px;height:120px}
+#caps.bottom .w{font-size:38px}
+.chunk{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:0 14px;opacity:0;visibility:hidden}
+.w{font-size:52px;font-weight:450;color:#8E929B;letter-spacing:-.5px;display:inline-block;opacity:0}
+.w.b{color:var(--ink);font-weight:650}
+.w.k{font-family:ISerif,serif;font-style:italic;font-weight:400;font-size:62px;color:var(--ink);background:var(--soft);border:2px solid var(--blue);border-radius:6px;padding:0 10px;line-height:1.05}
+.w.l{color:var(--ink);font-weight:700;background:#C6F432;border-radius:4px;padding:0 8px}
+#caps.bottom .w{color:var(--ink);font-weight:600}
+#stage.dark ~ #capl .w.b,#capl.dark .w.b{color:#fff}
+/* tête qui parle (repère) */
+.talk{background:url("assets/talk.webp") 0 0/1200% 600% no-repeat}
+#me{position:absolute;left:880px;top:1640px;width:130px;height:130px;border-radius:50%;background:#fff;border:4px solid var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;z-index:30;box-shadow:0 10px 26px rgba(25,35,80,.15)}
+#meT{width:72px;height:95px}
+</style>
+<link rel="stylesheet" href="assets/blocks.css">
+</head><body>
+<div id="root" data-composition-id="__SLUG__" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+<div id="bgl" class="clip" data-start="0" data-duration="__DUR__" data-track-index="0"><div class="grid" id="grid"></div></div>
+<audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="__DUR__" data-track-index="10" data-volume="1"></audio>
+<!-- <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="__DUR__" data-track-index="11" data-volume="0.35"></audio> -->
+<div id="stg" class="clip" data-start="0" data-duration="__DUR__" data-track-index="1"><div id="stage"></div></div>
+<div id="capl" class="clip" data-start="0" data-duration="__DUR__" data-track-index="6"><div id="caps" class="__CAPPOS__"></div></div>
+<div id="mel" class="clip" data-start="0" data-duration="__DUR__" data-track-index="7"><div id="me"><div id="meT" class="talk"></div></div></div>
+</div>
+<script src="assets/blocks.js"></script>
+<script>
+const T=__DUR__, tl=gsap.timeline({paused:true}), MB=MBlocks(tl), ST='#stage';
+tl.to('#grid',{y:-72*4,duration:T,ease:'none'},0);
+
+/* ---------- SOUS-TITRES (généré par new_blocs_project.py depuis transcript.json) ----------
+   temps|mot · *mot = mot clé (serif encadré bleu) · !mot = gras noir · ~mot = surligné lime · _ = espace dans un même mot */
+const CAPS=`__CAPS__`;
+const capsEl=document.getElementById('caps');
+const chunks=CAPS.trim().split('\n').filter(Boolean).map((line,i)=>{
+  const el=document.createElement('div');el.className='chunk';el.id='c'+i;
+  const toks=line.trim().split(' ').map((tk,j)=>{const [t,w]=tk.split('|');let cls='w',txt=w;
+    if(w[0]==='*'){cls+=' k';txt=w.slice(1)}else if(w[0]==='!'){cls+=' b';txt=w.slice(1)}else if(w[0]==='~'){cls+=' l';txt=w.slice(1)}
+    const s=document.createElement('span');s.className=cls;s.id='c'+i+'w'+j;s.textContent=txt.replace(/_/g,' ');el.appendChild(s);return {t:parseFloat(t),id:s.id}});
+  capsEl.appendChild(el);return {el:'#c'+i,toks};
+});
+chunks.forEach((c,i)=>{
+  const t0=c.toks[0].t;tl.set(c.el,{autoAlpha:1},Math.max(0,t0-.04));
+  c.toks.forEach(k=>tl.fromTo('#'+k.id,{opacity:0,y:18},{opacity:1,y:0,duration:.22,ease:'power2.out'},Math.max(0,k.t-.04)));
+  const nx=chunks[i+1];if(nx)tl.to(c.el,{autoAlpha:0,y:-14,duration:.12},nx.toks[0].t-.1);
+});
+
+/* ---------- TÊTE QUI PARLE (sprite 12x6, 12 i/s) ---------- */
+function talk(sel,t0,t1){const el=document.querySelector(sel);
+  MB.tick(t0,t1-t0,r=>{const n=Math.floor(r*(t1-t0)*12)%72;el.style.backgroundPosition=((n%12)/11*100)+'% '+(Math.floor(n/12)/5*100)+'%'});}
+talk('#meT',0,T);
+
+/* ---------- STORYBOARD ----------
+   Une ligne par phrase du script : MB.<bloc>(ST, <temps du mot dit>, {...}).
+   Catalogue des blocs : .claude/skills/short-bleu/playbook/03-animations.md
+   Galerie de démo : herk-edit-kit/video-projects/short-bleu-blocs (build_gallery.py).
+   Exemple :
+   MB.chapter(ST,0,{n:1,label:'Ton espace de travail',right:'01 / 04'});
+   const t1=MB.title(ST,0.2,{l1:'Un dossier.',l2:'Trois maisons.',top:420,out:4.8});
+   MB.counter(...); MB.checklist(...); MB.comment(ST,T-4,{y:900,word:'MOT'}); MB.follow(ST,T-2.2,{y:1150,from:120,to:121});
+*/
+__STORYBOARD__
+
+window.__timelines=window.__timelines||{};window.__timelines['__SLUG__']=tl;
+</script></body></html>

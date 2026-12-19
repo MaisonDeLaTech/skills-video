@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A15 contexte-qui-grossit</title>
+<!--
+  FICHE ANIMATION
+  id       : A15
+  nom      : contexte-qui-grossit
+  montre   : une conversation qui se remplit de messages pendant que le multiplicateur de coût monte et passe au rouge
+  quand    : « tout dans la même discussion », contexte, tokens gaspillés, « repars d’une nouvelle conversation »
+  source   : مدرسة الذكاء الاصطناعي · Muse AI (youtu.be/3etTzTjUZsM) · 14:52-14:57
+  fonction : a15Contexte(t, {title, end, note})  end = multiplicateur final ; durée ≈ 3,5 s
+  ajoutée  : 2026-12-16
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A15 (début) ===== */
+.a15-chat{position:absolute;left:330px;top:150px;width:640px;height:780px;border-radius:44px;background:#fff;box-shadow:0 30px 70px rgba(70,64,160,.2);overflow:hidden}
+.a15-badge{position:absolute;left:30px;right:30px;top:30px;height:96px;border-radius:24px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:900 48px Inter;font-variant-numeric:tabular-nums}
+.a15-msg{position:absolute;height:44px;border-radius:22px}
+.a15-title{position:absolute;left:1070px;width:700px;top:330px;font:900 70px/1.2 Inter}
+.a15-note{position:absolute;left:1070px;width:690px;top:620px;border-radius:30px;background:#fff;box-shadow:0 24px 56px rgba(70,64,160,.18);border:6px solid var(--red);padding:34px 40px;font:800 46px/1.3 Inter}
+/* ===== CSS A15 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a15-contexte-qui-grossit" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA15" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A15 (début) ===== -->
+  <div class="a15-chat" id="a15C"><div class="a15-badge" id="a15B">contexte ×1</div></div>
+  <div class="a15-title" id="a15T"></div>
+  <div class="a15-note" id="a15N"></div>
+<!-- ===== HTML A15 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A15 (début) =====
+function a15Contexte(t,o){
+  const chat=document.getElementById('a15C'), badge=document.getElementById('a15B');
+  document.getElementById('a15T').textContent=o.title;
+  document.getElementById('a15N').textContent=o.note;
+  tl.fromTo('#a15C',{y:80,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},t);
+  tl.fromTo('#a15T',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t+.2);
+  const W=[330,420,280,380,450,300,400,350,430,310];
+  W.forEach((w,i)=>{
+    const d=document.createElement('div'), me=i%2===0; d.className='a15-msg'; d.id='a15M'+i;
+    d.style.cssText='top:'+(170+i*60)+'px;width:'+w+'px;'+(me?'right:30px;background:#0201E5':'left:30px;background:#EEECFA');
+    chat.appendChild(d);
+    tl.fromTo('#a15M'+i,{y:30,opacity:0},{y:0,opacity:1,duration:.2},t+.5+i*.2);
+  });
+  const v={n:1};
+  tl.to(v,{n:o.end,duration:2,ease:'none',onUpdate:()=>{badge.textContent='contexte ×'+Math.round(v.n);}},t+.5);
+  tl.to('#a15B',{backgroundColor:'#E5484D',duration:.3},t+2.3);
+  tl.fromTo('#a15N',{x:70,opacity:0},{x:0,opacity:1,duration:.4,ease:'back.out(1.5)'},t+2.7);
+}
+// ===== JS A15 (fin) =====
+a15Contexte(.2,{title:'Tout dans la même discussion',end:9,note:'Il relit tout à chaque message.'});
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a15-contexte-qui-grossit']=tl;
+</script></body></html>

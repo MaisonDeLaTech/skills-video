@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a29-pipeline-zoom-noeuds</title>
+<!--
+  FICHE ANIMATION
+  id       : A29
+  nom      : pipeline-zoom-noeuds
+  montre   : La caméra suit les cases d'un workflow une par une, un détail s'ouvre au-dessus de la case active
+  quand    : expliquer un workflow n8n case par case
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 03:52-04:16
+  fonction : a29Zoom(t)  durée ≈ 5.4 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A29, le bloc HTML A29 dans une scène, la fonction JS A29.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A29 (début) ===== */
+.a29-cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.a29-n{position:absolute;top:480px;width:220px;height:220px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.a29-l{position:absolute;top:585px;width:140px;height:10px;background:var(--lav)}
+.a29-d{position:absolute;top:250px;width:360px;height:170px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border:5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;text-align:center;padding:16px}
+/* ===== CSS A29 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a29-pipeline-zoom-noeuds" data-start="0" data-duration="5.4" data-width="1920" data-height="1080">
+<div id="sA29" class="scene clip" data-start="0" data-duration="5.4" data-track-index="1">
+<!-- ===== HTML A29 (début) ===== -->
+<div id="a29"><div class="a29-cam"><div class="a29-n a29-n0" style="left:130px">Horloge</div><div class="a29-n a29-n1" style="left:490px">Tableau</div><div class="a29-n a29-n2" style="left:850px">Résumé</div><div class="a29-n a29-n3" style="left:1210px">Rédaction</div><div class="a29-n a29-n4" style="left:1570px">Publication</div><div class="a29-l" style="left:350px"></div><div class="a29-l" style="left:710px"></div><div class="a29-l" style="left:1070px"></div><div class="a29-l" style="left:1430px"></div><div class="a29-d a29-d0" style="left:60px">Tous les 3 jours</div><div class="a29-d a29-d1" style="left:420px">Les liens des produits</div><div class="a29-d a29-d2" style="left:780px">Lit les articles</div><div class="a29-d a29-d3" style="left:1140px">Écrit le post</div></div></div>
+<!-- ===== HTML A29 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A29 (début) =====
+function a29Zoom(t){
+  tl.fromTo('#a29 .a29-n',{scale:0},{scale:1,duration:.35,stagger:.08,ease:'back.out(1.6)'},t);
+  tl.set('#a29 .a29-d',{opacity:0},t);
+  [0,1,2,3].forEach(function(i){
+    var s=t+.8+i*.9, cx=240+i*360;
+    tl.to('#a29 .a29-cam',{x:960-cx*1.6,y:540-470*1.6,scale:1.6,duration:.45,ease:'power2.inOut'},s);
+    tl.fromTo('#a29 .a29-d'+i,{y:40,opacity:0},{y:0,opacity:1,duration:.3},s+.3);
+    tl.to('#a29 .a29-d'+i,{opacity:0,duration:.2},s+.85);
+  });
+  tl.to('#a29 .a29-cam',{x:0,y:0,scale:1,duration:.6,ease:'power2.inOut'},t+4.4);
+}
+// ===== JS A29 (fin) =====
+a29Zoom(0.1);
+tl.to({}, {duration:.01},5.39);
+window.__timelines=window.__timelines||{};window.__timelines['a29-pipeline-zoom-noeuds']=tl;
+</script></body></html>

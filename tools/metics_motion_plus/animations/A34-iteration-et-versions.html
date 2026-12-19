@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a34-iteration-et-versions</title>
+<!--
+  FICHE ANIMATION
+  id       : A34
+  nom      : iteration-et-versions
+  montre   : Au milieu de la chaîne, toi puis l'agent : un point fait le tour sous la rédaction et le compteur de versions monte
+  quand    : « tu relances, tu relis, tu recommences… c'est lui qui le fait »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 06:40-07:24
+  fonction : a34Iter(t)  durée ≈ 5 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A34, le bloc HTML A34 dans une scène, la fonction JS A34.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A34 (début) ===== */
+.a34-t{position:absolute;top:400px;width:230px;height:230px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.a34-me{left:845px;border:8px solid var(--blue)}
+.a34-bot{left:845px;background:var(--blue);color:#fff}
+.a34-svg{position:absolute;left:0;top:0}
+.a34-dot{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:var(--blue)}
+.a34-lbl{position:absolute;left:0;width:1920px;top:790px;text-align:center;font-size:54px;font-weight:900}
+.a34-v{position:absolute;left:760px;width:400px;top:210px;text-align:center;font-size:52px;font-weight:900;color:var(--green)}
+/* ===== CSS A34 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a34-iteration-et-versions" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<div id="sA34" class="scene clip" data-start="0" data-duration="5" data-track-index="1">
+<!-- ===== HTML A34 (début) ===== -->
+<div id="a34"><svg class="a34-svg" width="1920" height="1080" fill="none" stroke="#9C96EE" stroke-width="7"><path pathLength="1" stroke-dasharray="1" d="M960 630 V730 H1300 V630 M1300 400 V320 H960 V400"/></svg><div class="a34-t" style="left:285px">Liens</div><div class="a34-t" style="left:565px">Résumé</div><div class="a34-t" style="left:1125px">Rédaction</div><div class="a34-t" style="left:1405px">Post</div><div class="a34-t a34-me">Toi</div><div class="a34-t a34-bot">Agent IA</div><div class="a34-dot"></div><div class="a34-lbl">Recommencer</div><div class="a34-v a34-v1">✓ version 1</div><div class="a34-v a34-v2">✓ version 2</div><div class="a34-v a34-v3">✓ version 3</div></div>
+<!-- ===== HTML A34 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A34 (début) =====
+function a34Iter(t){
+  tl.fromTo('#a34 .a34-t:not(.a34-bot)',{scale:0},{scale:1,duration:.35,stagger:.08,ease:'back.out(1.6)'},t);
+  tl.set('#a34 .a34-bot',{scale:0},t);
+  tl.set('#a34 .a34-v',{opacity:0},t);
+  tl.fromTo('#a34 path',{strokeDashoffset:1},{strokeDashoffset:0,duration:.6},t+.6);
+  tl.fromTo('#a34 .a34-lbl',{y:40,opacity:0},{y:0,opacity:1,duration:.3},t+.8);
+  tl.fromTo('#a34 .a34-dot',{x:960,y:630,opacity:0},{opacity:1,duration:.1},t+1.1);
+  tl.to('#a34 .a34-bot',{scale:1,duration:.4,ease:'back.out(2)'},t+1.4);
+  [1,2,3].forEach(function(n){
+    var s=t+1.2+(n-1)*1.1;
+    [[960,730],[1300,730],[1300,630],[1300,320],[960,320],[960,630]].forEach(function(p,i){
+      tl.to('#a34 .a34-dot',{x:p[0],y:p[1],duration:.17,ease:'none'},s+i*.17);
+    });
+    tl.fromTo('#a34 .a34-v'+n,{y:30,opacity:0},{y:0,opacity:1,duration:.25},s+.9);
+    if(n<3) tl.to('#a34 .a34-v'+n,{opacity:0,duration:.15},s+1.9);
+  });
+}
+// ===== JS A34 (fin) =====
+a34Iter(0.1);
+tl.to({}, {duration:.01},4.99);
+window.__timelines=window.__timelines||{};window.__timelines['a34-iteration-et-versions']=tl;
+</script></body></html>

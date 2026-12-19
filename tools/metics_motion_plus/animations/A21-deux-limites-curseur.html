@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a21-deux-limites-curseur</title>
+<!--
+  FICHE ANIMATION
+  id       : A21
+  nom      : deux-limites-curseur
+  montre   : Deux cartes côte à côte, le curseur passe de l'une à l'autre et celle dont on parle grossit
+  quand    : « deux choses : la première… la deuxième… »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 01:36-01:56
+  fonction : a21Deux(t)  durée ≈ 4.5 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A21, le bloc HTML A21 dans une scène, la fonction JS A21.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A21 (début) ===== */
+.a21-card{position:absolute;top:320px;width:720px;height:420px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);padding:60px;font-size:40px;line-height:1.45}
+.a21-c1{left:190px}.a21-c2{left:1010px}
+.a21-h{font-size:58px;font-weight:900;color:var(--blue);margin-bottom:30px}
+.a21-cur{position:absolute;left:0;top:0;width:0;height:0;border-left:44px solid var(--ink);border-top:26px solid transparent;border-bottom:26px solid transparent;transform-origin:left center}
+/* ===== CSS A21 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a21-deux-limites-curseur" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+<div id="sA21" class="scene clip" data-start="0" data-duration="4.5" data-track-index="1">
+<!-- ===== HTML A21 (début) ===== -->
+<div id="a21"><div class="a21-card a21-c1"><div class="a21-h">Limite 1</div>Il ne connaît pas ta vie.</div>
+<div class="a21-card a21-c2"><div class="a21-h">Limite 2</div>Il ne prend jamais l'initiative.</div><div class="a21-cur"></div></div>
+<!-- ===== HTML A21 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A21 (début) =====
+function a21Deux(t){
+  tl.fromTo('#a21 .a21-card',{y:120,opacity:0},{y:0,opacity:1,duration:.5,stagger:.15,ease:'power3.out'},t);
+  tl.fromTo('#a21 .a21-cur',{x:960,y:1000,rotation:-120,opacity:0},{x:650,y:660,opacity:1,duration:.5},t+.5);
+  tl.to('#a21 .a21-c1',{scale:1.08,duration:.35},t+1);
+  tl.to('#a21 .a21-c2',{opacity:.45,duration:.35},t+1);
+  tl.to('#a21 .a21-cur',{x:1470,duration:.55,ease:'power2.inOut'},t+2.4);
+  tl.to('#a21 .a21-c1',{scale:1,opacity:.45,duration:.35},t+2.8);
+  tl.to('#a21 .a21-c2',{scale:1.08,opacity:1,duration:.35},t+2.8);
+}
+// ===== JS A21 (fin) =====
+a21Deux(0.1);
+tl.to({}, {duration:.01},4.49);
+window.__timelines=window.__timelines||{};window.__timelines['a21-deux-limites-curseur']=tl;
+</script></body></html>

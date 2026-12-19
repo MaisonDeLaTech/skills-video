@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A11 jauge-qui-se-vide</title>
+<!--
+  FICHE ANIMATION
+  id       : A11
+  nom      : jauge-qui-se-vide
+  montre   : un quota gratuit qui descend jusqu'à zéro, puis ce qui se passe
+  quand    : « le plan gratuit suffit mais il y a une limite par semaine », crédits, quota, batterie
+  source   : MAVEN · cours Antigravity (youtu.be/U1SeVzpFUeE) · 01:20-01:28 et 07:40
+  fonction : a11Jauge(t, {label, end, note})  end = % restant à la fin ; durée ≈ 3,5 s
+  ajoutée  : 2026-12-09
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A11 (début) ===== */
+.a11-ring{position:absolute;left:300px;top:260px;width:560px;height:560px;transform:rotate(-90deg)}
+.a11-ring circle{fill:none;stroke-width:56}
+.a11-bg{stroke:var(--lav2)}
+.a11-fg{stroke:var(--blue);stroke-linecap:round}
+.a11-num{position:absolute;left:300px;width:560px;top:470px;text-align:center;font:900 120px Inter}
+.a11-lab{position:absolute;left:980px;width:780px;top:370px;font:900 72px/1.2 Inter}
+.a11-note{position:absolute;left:980px;width:760px;top:580px;border-radius:30px;background:#fff;border:6px solid var(--red);padding:34px 40px;font:800 46px/1.3 Inter;box-shadow:0 24px 56px rgba(70,64,160,.18)}
+/* ===== CSS A11 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a11-jauge" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA11" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A11 (début) ===== -->
+  <svg class="a11-ring" id="a11W" viewBox="0 0 560 560"><circle class="a11-bg" cx="280" cy="280" r="240"/><circle class="a11-fg" id="a11C" cx="280" cy="280" r="240"/></svg>
+  <div class="a11-num" id="a11P">100%</div>
+  <div class="a11-lab" id="a11L"></div>
+  <div class="a11-note" id="a11N"></div>
+<!-- ===== HTML A11 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A11 (début) =====
+function a11Jauge(t,o){
+  const L=2*Math.PI*240, v={p:100}, num=document.getElementById('a11P');
+  document.getElementById('a11L').textContent=o.label;
+  document.getElementById('a11N').textContent=o.note;
+  gsap.set('#a11C',{strokeDasharray:L,strokeDashoffset:0});
+  tl.fromTo(['#a11W','#a11P'],{opacity:0},{opacity:1,duration:.35},t);
+  tl.fromTo('#a11L',{y:40,opacity:0},{y:0,opacity:1,duration:.4},t+.2);
+  tl.to(v,{p:o.end,duration:1.8,ease:'power1.inOut',onUpdate:()=>{num.textContent=Math.round(v.p)+'%';}},t+.6);
+  tl.to('#a11C',{strokeDashoffset:L*(1-o.end/100),duration:1.8,ease:'power1.inOut'},t+.6);
+  tl.to('#a11C',{stroke:'#E5484D',duration:.4},t+1.9);
+  tl.to('#a11P',{color:'#E5484D',duration:.4},t+1.9);
+  if(o.end===0)tl.set('#a11C',{opacity:0},t+2.42);
+  tl.fromTo('#a11N',{x:70,opacity:0},{x:0,opacity:1,duration:.4,ease:'back.out(1.5)'},t+2.5);
+}
+// ===== JS A11 (fin) =====
+a11Jauge(.2,{label:'Plan gratuit : limite par semaine',end:0,note:'À zéro, il s’arrête jusqu’au renouvellement.'});
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a11-jauge']=tl;
+</script></body></html>

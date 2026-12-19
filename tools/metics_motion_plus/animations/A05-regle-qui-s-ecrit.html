@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A05 regle-qui-s-ecrit</title>
+<!--
+  FICHE ANIMATION
+  id       : A05
+  nom      : regle-qui-s-ecrit
+  montre   : une méthode courte qui se construit au fil de la voix. Une carte blanche titrée (« LA RÈGLE »),
+             chaque ligne numérotée 01, 02… s'écrit lettre par lettre au moment où elle est dite, un filet se trace dessous
+  quand    : « la règle c'est… », « retiens ces 4 étapes », récap d'une méthode, checklist à copier
+  différence avec A01 : A01 montre toutes les étapes d'un coup (plan de vidéo) ; A05 les révèle une par une, calées sur la voix
+  source   : Goretska AI « How I Make ANY Style of Viral 3D Shorts with Antigravity for Free », 06:12-06:19
+             planche : .tmp/anims/goretska-regle/planche.jpg
+  fonction : a05Regle(t, title, lines)  lines = [{text, at}]  at = temps absolu où la ligne est dite (sinon t + i*1.5)
+  ajoutée  : 2026-12-03
+  Règles   : 3 à 5 lignes, 2 à 5 mots chacune ; les numéros en bleu ; la carte ne bouge plus une fois posée
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"JBM";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#148A3C;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A05 (début) ===== */
+.a05-card{position:absolute;left:560px;top:230px;width:800px;padding:56px 64px 48px;border-radius:34px;background:#fff;
+  box-shadow:0 30px 70px rgba(70,64,160,.18),0 4px 14px rgba(70,64,160,.08)}
+.a05-title{font:900 52px Inter;letter-spacing:-.02em;text-align:center;margin-bottom:34px}
+.a05-title b{color:var(--blue)}
+.a05-line{position:relative;display:flex;align-items:baseline;gap:22px;padding:20px 4px}
+.a05-num{font:700 34px JBM;color:var(--blue);opacity:0}
+.a05-txt{font:500 38px JBM;letter-spacing:-.01em}
+.a05-txt .ch{display:inline-block;opacity:0;white-space:pre}
+.a05-rule{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lav2);transform-origin:left center;transform:scaleX(0)}
+/* ===== CSS A05 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a05-regle" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+<div id="sA05" class="scene clip" data-start="0" data-duration="7" data-track-index="1">
+<!-- ===== HTML A05 (début) ===== -->
+  <div class="a05-card" id="a05Card"><div class="a05-title" id="a05Title"></div><div id="a05Lines"></div></div>
+<!-- ===== HTML A05 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A05 (début) =====
+function a05Regle(t, title, lines){
+  document.getElementById('a05Title').innerHTML=title;
+  const box=document.getElementById('a05Lines');
+  lines.forEach((l,i)=>{
+    const d=document.createElement('div'); d.className='a05-line'; d.id='a05L'+i;
+    d.innerHTML=`<span class="a05-num">${String(i+1).padStart(2,'0')}</span><span class="a05-txt">${
+      [...l.text].map(c=>`<span class="ch">${c}</span>`).join('')}</span><div class="a05-rule"></div>`;
+    box.appendChild(d);
+  });
+  tl.fromTo('#a05Card',{y:90,scale:.9,opacity:0,filter:'blur(14px)'},{y:0,scale:1,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},t);
+  lines.forEach((l,i)=>{
+    const at=(l.at!=null)?l.at:t+.5+i*1.5;
+    tl.fromTo('#a05L'+i+' .a05-num',{x:-20,opacity:0},{x:0,opacity:1,duration:.25,ease:'power2.out'},at);
+    tl.to('#a05L'+i+' .ch',{opacity:1,duration:.01,stagger:.028},at+.08);
+    tl.to('#a05L'+i+' .a05-rule',{scaleX:1,duration:.5,ease:'power2.inOut'},at+.1);
+  });
+}
+// ===== JS A05 (fin) =====
+a05Regle(.3,'LA <b>RÈGLE</b>',[
+  {text:'tu vois une vidéo'},
+  {text:'tu la télécharges'},
+  {text:'2 à 3 références'},
+  {text:'le même prompt'},
+]);
+tl.to({}, {duration:.01}, 6.99);
+window.__timelines=window.__timelines||{};window.__timelines['a05-regle']=tl;
+</script></body></html>

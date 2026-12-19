@@ -1,0 +1,3 @@
+Sons repris du skill gratuit NextPhase Editor V1 (2026-10-22).
+Générés par du code (bruit, sinus, enveloppes), aucun échantillon tiers : libres d'usage, y compris commercial.
+On peut remplacer un fichier par un son à soi sous le même nom (garder l'attaque au même endroit).

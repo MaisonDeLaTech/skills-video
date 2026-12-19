@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A04 outils-barres</title>
+<!--
+  FICHE ANIMATION
+  id       : A04
+  nom      : outils-barres
+  montre   : ce dont on n'a plus besoin. Des tuiles (outil, métier, coût) arrivent une par une, chacune reçoit une pastille rouge ✕,
+             puis la phrase de réponse s'écrit dessous avec le mot clé en bleu (« Maintenant : GRATUIT avec Antigravity »)
+  quand    : « plus besoin de X, de Y ni de Z », « avant il fallait… », casser une idée reçue sur le prix ou la difficulté
+  source   : Goretska AI « How I Make ANY Style of Viral 3D Shorts with Antigravity for Free », 13:13-13:20
+             planche : .tmp/anims/goretska-barres/planche.jpg
+  fonction : a04Barres(t, items, answer)  items = [{icon:'cube'|'person'|'film'|'euro'|'clock'|'code', label}]  answer = HTML (<b> = bleu)
+             durée ≈ 0,9 s par tuile + 1 s pour la phrase
+  ajoutée  : 2026-12-03
+  Règles   : 2 à 4 tuiles ; labels 1-3 mots ; la pastille ✕ tombe sur le mot dit dans la voix (caler t sur chaque mot si besoin)
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#148A3C;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A04 (début) ===== */
+.a04-row{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:48px}
+.a04-tile{position:relative;width:260px;height:260px;border-radius:30px;background:#fff;
+  box-shadow:0 30px 70px rgba(70,64,160,.18),0 4px 14px rgba(70,64,160,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.a04-tile svg{width:92px;height:92px;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.a04-lab{font:800 30px Inter;letter-spacing:-.01em;text-align:center;line-height:1.1;padding:0 16px}
+.a04-x{position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:var(--red);
+  box-shadow:0 8px 20px rgba(229,72,77,.35);display:flex;align-items:center;justify-content:center}
+.a04-x svg{width:26px;height:26px;stroke:#fff;stroke-width:4}
+.a04-strike{position:absolute;left:22px;right:22px;top:50%;height:5px;border-radius:3px;background:var(--red);transform-origin:left center;opacity:.85}
+.a04-answer{position:absolute;left:0;right:0;top:690px;text-align:center;font:900 84px Inter;letter-spacing:-.03em}
+.a04-answer .w{display:inline-block;margin:0 .14em}
+.a04-answer b{color:var(--blue)}
+/* ===== CSS A04 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a04-barres" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<div id="sA04" class="scene clip" data-start="0" data-duration="5" data-track-index="1">
+<!-- ===== HTML A04 (début) ===== -->
+  <div class="a04-row" id="a04Row"></div>
+  <div class="a04-answer" id="a04Answer"></div>
+<!-- ===== HTML A04 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A04 (début) =====
+const A04_ICONS={
+  cube:'<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+  person:'<circle cx="12" cy="7" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/>',
+  euro:'<path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h10M4 14h10"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'
+};
+function a04Barres(t, items, answer){
+  const row=document.getElementById('a04Row');
+  items.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='a04-tile'; d.id='a04T'+i;
+    d.innerHTML=`<svg viewBox="0 0 24 24">${A04_ICONS[it.icon]||A04_ICONS.cube}</svg><div class="a04-lab">${it.label}</div>`+
+      `<div class="a04-strike"></div><div class="a04-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>`;
+    row.appendChild(d);
+  });
+  const ans=document.getElementById('a04Answer');
+  ans.innerHTML=(answer||'').split(/\s+(?![^<]*>)/).map(w=>`<span class="w">${w}</span>`).join('');
+  items.forEach((_,i)=>{
+    const at=t+i*0.9;
+    tl.fromTo('#a04T'+i,{y:70,scale:.82,opacity:0,filter:'blur(12px)'},{y:0,scale:1,opacity:1,filter:'blur(0px)',duration:.5,ease:'back.out(1.6)'},at);
+    tl.fromTo('#a04T'+i+' .a04-x',{scale:0,rotation:-90},{scale:1,rotation:0,duration:.35,ease:'back.out(2.6)'},at+.5);
+    tl.fromTo('#a04T'+i+' .a04-strike',{scaleX:0},{scaleX:1,duration:.25,ease:'power2.out'},at+.55);
+    tl.to('#a04T'+i+' svg:first-child, #a04T'+i+' .a04-lab',{opacity:.38,duration:.3},at+.6);
+  });
+  const ta=t+items.length*0.9+.2;
+  tl.fromTo('#a04Answer .w',{y:40,opacity:0,filter:'blur(8px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.4,ease:'power3.out',stagger:.09},ta);
+  tl.fromTo('#a04Answer b',{scale:.7},{scale:1,duration:.45,ease:'back.out(2.2)'},ta+.15);
+}
+// ===== JS A04 (fin) =====
+a04Barres(.3,[
+  {icon:'cube',label:'Blender'},
+  {icon:'person',label:'Un monteur'},
+  {icon:'euro',label:'Des abonnements'},
+],'Maintenant : <b>gratuit</b> avec Antigravity.');
+tl.to({}, {duration:.01}, 4.99);
+window.__timelines=window.__timelines||{};window.__timelines['a04-barres']=tl;
+</script></body></html>

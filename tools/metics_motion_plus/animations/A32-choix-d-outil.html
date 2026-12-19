@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a32-choix-d-outil</title>
+<!--
+  FICHE ANIMATION
+  id       : A32
+  nom      : choix-d-outil
+  montre   : Sous le robot, les outils défilent dans une case et il s'arrête sur le bon
+  quand    : « Word ou un tableur ? il choisit »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 06:00-06:16
+  fonction : a32Choix(t)  durée ≈ 3.6 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A32, le bloc HTML A32 dans une scène, la fonction JS A32.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A32 (début) ===== */
+.a32-bot{position:absolute;left:830px;top:170px;width:260px;height:260px;border-radius:50%;background:var(--blue);color:#fff;font-size:90px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.a32-lbl{position:absolute;left:0;width:1920px;top:470px;text-align:center;font-size:48px;font-weight:800}
+.a32-slot{position:absolute;left:760px;top:580px;width:400px;height:240px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border:6px solid var(--lav2);overflow:hidden}
+.a32-o{position:absolute;left:0;width:400px;height:240px;display:flex;align-items:center;justify-content:center;font-size:80px;font-weight:900}
+.a32-ok{position:absolute;left:1120px;top:540px;width:100px;height:100px;border-radius:50%;background:var(--green);color:#fff;font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* ===== CSS A32 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a32-choix-d-outil" data-start="0" data-duration="3.6" data-width="1920" data-height="1080">
+<div id="sA32" class="scene clip" data-start="0" data-duration="3.6" data-track-index="1">
+<!-- ===== HTML A32 (début) ===== -->
+<div id="a32"><div class="a32-bot">IA</div><div class="a32-lbl">Quel outil ?</div><div class="a32-slot"><div class="a32-col"><div class="a32-o" style="top:0px">Word</div><div class="a32-o" style="top:240px">Excel</div><div class="a32-o" style="top:480px">Sheets</div></div></div><div class="a32-ok">✓</div></div>
+<!-- ===== HTML A32 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A32 (début) =====
+function a32Choix(t){
+  tl.fromTo('#a32 .a32-bot',{scale:0},{scale:1,duration:.45,ease:'back.out(1.7)'},t);
+  tl.fromTo('#a32 .a32-slot',{y:80,opacity:0},{y:0,opacity:1,duration:.4},t+.3);
+  tl.fromTo('#a32 .a32-col',{y:0},{y:-240,duration:.4,ease:'back.inOut(1.4)'},t+1.2);
+  tl.to('#a32 .a32-col',{y:-480,duration:.4,ease:'back.inOut(1.4)'},t+2.1);
+  tl.to('#a32 .a32-slot',{borderColor:'#22B356',duration:.25},t+2.5);
+  tl.fromTo('#a32 .a32-ok',{scale:0},{scale:1,duration:.4,ease:'back.out(2)'},t+2.6);
+}
+// ===== JS A32 (fin) =====
+a32Choix(0.1);
+tl.to({}, {duration:.01},3.59);
+window.__timelines=window.__timelines||{};window.__timelines['a32-choix-d-outil']=tl;
+</script></body></html>

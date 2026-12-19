@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>intro</title><script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:Inter,sans-serif}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff}#cam{position:absolute;inset:0;transform-origin:0 0}
+#logo{position:absolute;left:660px;top:250px;width:600px}
+#bar{position:absolute;left:460px;top:520px;width:1000px;height:110px;border-radius:60px;background:#fff;border:3px solid #e3e3e8;box-shadow:0 12px 34px rgba(30,30,60,.12);display:flex;align-items:center;padding:0 44px;gap:28px;font-size:52px;color:#202124;white-space:pre}
+.c{display:none;white-space:pre}#car{display:inline-block;width:4px;height:58px;background:#1a73e8}
+.b{position:absolute;top:690px;height:80px;border-radius:12px;background:#f3f4f6;font-size:32px;color:#3c4043;display:flex;align-items:center;justify-content:center}
+#cur{position:absolute;left:0;top:0}</style></head><body>
+<div id="root" data-composition-id="agent-intro" data-start="0" data-duration="3.2" data-width="1920" data-height="1080">
+<div id="cam" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+<img id="logo" src="assets/google.svg">
+<div id="bar"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><div><span><span class="c">A</span><span class="c">I</span><span class="c"> </span><span class="c">A</span><span class="c">g</span><span class="c">e</span><span class="c">n</span><span class="c">t</span></span><span id="car"></span></div></div>
+<div class="b" style="left:640px;width:310px">Recherche Google</div><div class="b" style="left:980px;width:300px">J'ai de la chance</div>
+<svg id="cur" width="54" height="66" viewBox="0 0 20 24"><path d="M2 1v19l5-4.5 3.2 7 3.3-1.5-3.2-6.8H17z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>
+</div></div>
+<script>const M=gsap.timeline({paused:true});
+M.fromTo('#logo',{y:40,opacity:0},{y:0,opacity:1,duration:.35},0);
+M.fromTo('#cur',{x:1500,y:900},{x:620,y:575,duration:.6,ease:'power2.inOut'},.1);
+M.to('#cur',{scale:.75,duration:.09,yoyo:true,repeat:1},.72);
+M.to('#cam',{x:-520,y:-350,scale:1.75,duration:.8,ease:'power3.inOut'},.8);
+M.fromTo('.c',{display:'none'},{display:'inline',duration:.001,stagger:.19},1.25);
+M.to('#cur',{x:1400,y:850,duration:.5},1.0);
+M.to('#cam',{x:-900,y:-620,scale:2.3,duration:.3,ease:'power3.in'},2.9);
+M.to({},{duration:.01},3.19);
+window.__timelines=window.__timelines||{};window.__timelines['agent-intro']=M;</script></body></html>

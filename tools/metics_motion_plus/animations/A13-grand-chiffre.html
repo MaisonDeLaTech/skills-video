@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A13 grand-chiffre</title>
+<!--
+  FICHE ANIMATION
+  id       : A13
+  nom      : grand-chiffre
+  montre   : un très grand nombre qui compte jusqu’à sa valeur, avec une barre qui se remplit dessous
+  quand    : « un milliard de tokens », un prix, un gain, un volume énorme
+  source   : مدرسة الذكاء الاصطناعي · Muse AI (youtu.be/3etTzTjUZsM) · 14:23-14:26
+  fonction : a13Chiffre(t, {title, value, unit})  value = nombre entier ; durée ≈ 2,2 s
+  ajoutée  : 2026-12-16
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A13 (début) ===== */
+.a13-title{position:absolute;left:0;width:1920px;top:250px;text-align:center;font:800 62px Inter}
+.a13-num{position:absolute;left:0;width:1920px;top:400px;text-align:center;font:900 190px Inter;color:var(--blue);font-variant-numeric:tabular-nums}
+.a13-track{position:absolute;left:360px;width:1200px;top:680px;height:36px;border-radius:18px;background:var(--lav2);overflow:hidden}
+.a13-fill{width:100%;height:100%;border-radius:18px;background:var(--blue);transform-origin:left center}
+.a13-unit{position:absolute;left:0;width:1920px;top:760px;text-align:center;font:800 56px Inter;color:#6A6A80}
+/* ===== CSS A13 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a13-grand-chiffre" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+<div id="sA13" class="scene clip" data-start="0" data-duration="3" data-track-index="1">
+<!-- ===== HTML A13 (début) ===== -->
+  <div class="a13-title" id="a13T"></div>
+  <div class="a13-num" id="a13N">0</div>
+  <div class="a13-track" id="a13K"><div class="a13-fill" id="a13F"></div></div>
+  <div class="a13-unit" id="a13U"></div>
+<!-- ===== HTML A13 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A13 (début) =====
+function a13Chiffre(t,o){
+  const v={n:0}, el=document.getElementById('a13N');
+  document.getElementById('a13T').textContent=o.title;
+  document.getElementById('a13U').textContent=o.unit;
+  tl.fromTo('#a13T',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t);
+  tl.fromTo(['#a13N','#a13K'],{opacity:0},{opacity:1,duration:.3},t+.2);
+  tl.to(v,{n:o.value,duration:1.4,ease:'power3.out',onUpdate:()=>{el.textContent=Math.round(v.n).toLocaleString('fr-FR');}},t+.3);
+  tl.fromTo('#a13F',{scaleX:0},{scaleX:1,duration:1.4,ease:'power3.out'},t+.3);
+  tl.to('#a13N',{scale:1.06,duration:.14,yoyo:true,repeat:1},t+1.7);
+  tl.fromTo('#a13U',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t+1.75);
+}
+// ===== JS A13 (fin) =====
+a13Chiffre(.2,{title:'Avec le code d’invitation',value:1000000000,unit:'tokens offerts'});
+tl.to({}, {duration:.01}, 2.99);
+window.__timelines=window.__timelines||{};window.__timelines['a13-grand-chiffre']=tl;
+</script></body></html>

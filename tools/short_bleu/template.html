@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Monteur IA</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"JBM";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800}
+@font-face{font-family:"ISerif";src:url("assets/fonts/InstrumentSerif.woff2") format("woff2");font-weight:400}
+:root{--blue:#2F66F0;--ink:#121418;--gray:#8C9099;--line:#E6E7EC;--soft:#EEF2FD}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+.grid{position:absolute;inset:-60px;background-image:linear-gradient(#DADADD 2px,transparent 2px),linear-gradient(90deg,#DADADD 2px,transparent 2px);background-size:72px 72px}
+#ctaBg{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#F7F8FD 0%,#E3E9FB 100%)}
+.scene{position:absolute;inset:0}
+.h{opacity:0;visibility:hidden}
+.row{position:absolute;left:100px;right:0;display:flex;justify-content:center}
+.rowc{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.card{position:relative;background:#fff;border:1.5px solid #E4E6EB;border-radius:26px;box-shadow:0 26px 60px rgba(25,35,80,.08),0 2px 6px rgba(25,35,80,.05)}
+.mono{font-family:JBM,monospace}
+.serif{font-family:ISerif,serif;font-style:italic;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;white-space:nowrap}
+.blue{color:var(--blue)}
+.tile{width:130px;height:130px;border-radius:30px;background:#fff;border:1.5px solid #E4E6EB;box-shadow:0 14px 30px rgba(25,35,80,.08);display:flex;align-items:center;justify-content:center}
+.folder{width:150px;height:118px;position:relative}
+.folder:before{content:"";position:absolute;left:0;top:0;width:58px;height:26px;background:#2B5FE0;border-radius:10px 10px 0 0}
+.folder:after{content:"";position:absolute;left:0;top:14px;right:0;bottom:0;background:linear-gradient(180deg,#4D82F7,#2F66F0);border-radius:6px 14px 14px 14px}
+.folder i{position:absolute;z-index:2;left:0;right:0;top:44px;text-align:center;color:#fff;font-style:normal;font-size:40px;line-height:1}
+.flab{margin-top:10px;font-weight:700;font-size:24px;text-align:center}
+/* captions */
+#caps{position:absolute;left:40px;right:40px;top:200px;height:200px}
+.chunk{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:0 16px;opacity:0;visibility:hidden}
+.w{font-size:52px;font-weight:450;color:#8E929B;letter-spacing:-.5px;display:inline-block;opacity:0}
+.w.b{color:var(--ink);font-weight:650}
+.w.k{font-family:ISerif,serif;font-style:italic;font-weight:400;font-size:62px;color:var(--ink);background:var(--soft);border:2px solid var(--blue);border-radius:6px;padding:0 10px;line-height:1.05}
+/* rail */
+#rail{position:absolute;inset:0}
+#railG{position:absolute;left:94px;top:0;width:4px;height:1920px;background:#E3E4E8}
+#railB{position:absolute;left:94px;top:0;width:4px;height:540px;background:var(--blue);transform-origin:top}
+#mk{position:absolute;left:51px;top:495px;width:90px;height:90px}
+#mkHead{width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid var(--ink);overflow:hidden;display:flex;justify-content:center;align-items:center}
+
+#mkDash{position:absolute;left:43px;top:-150px;width:0;height:150px;border-left:4px dashed var(--blue);opacity:0}
+.lab{position:absolute;left:160px;top:520px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;padding:8px 18px 8px 10px}
+.lab b{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-family:JBM;font-size:17px;font-weight:600}
+</style></head><body>
+<div id="root" data-composition-id="monteur-ia" data-start="0" data-duration="81.6" data-width="1080" data-height="1920">
+<div id="bgl" class="clip" data-start="0" data-duration="81.6" data-track-index="0"><div class="grid" id="grid"></div><div id="ctaBg"></div></div>
+<audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="81.6" data-track-index="10" data-volume="1"></audio>
+<audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="81.6" data-track-index="11" data-volume="0.35"></audio>
+
+<!-- ========== S0 INTRO ========== -->
+<div id="s0" class="scene clip" data-start="0" data-duration="7.35" data-track-index="1">
+  <div class="rowc" style="top:600px"><div id="live" class="pill card" style="padding:16px 28px;font-size:26px;border-radius:999px">
+    <span style="width:14px;height:14px;border-radius:50%;background:#E5484D"></span><span class="mono" style="color:#E5484D;font-size:20px;font-weight:700">EN DIRECT</span>
+    <b id="liveN" style="font-size:32px">1 284 069</b><span style="color:var(--gray)">montent avec</span><img src="assets/claude.png" style="width:34px"></div></div>
+  <div class="rowc" style="top:760px"><div id="bighead" class="talk" style="width:340px;height:447px;"></div></div>
+  <div class="rowc" style="top:770px"><div id="chk" class="card h" style="width:760px;padding:36px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:32px">Paiement</b>
+      <div style="position:relative;height:44px;width:330px">
+        <span id="lk1" class="pill" style="position:absolute;right:0;top:0;background:#F2F3F5;color:var(--gray);font-size:20px;padding:9px 16px;font-weight:600">🔒 Sécurisé</span>
+        <span id="lk2" class="pill h" style="position:absolute;right:0;top:0;background:#111;color:#fff;font-size:20px;padding:9px 16px;font-weight:600">🔒 Méthode verrouillée</span></div></div>
+    <div style="display:flex;gap:26px;margin-top:30px;align-items:center">
+      <div style="width:150px;height:150px;border-radius:16px;background:#111;display:flex;align-items:center;justify-content:center;text-align:center" class="mono"><span style="color:#E9C46A;font-size:20px;font-weight:700;letter-spacing:3px">MASTER<br>CLASS</span></div>
+      <div><b style="font-size:34px">Formation Montage IA</b><div style="color:var(--gray);font-size:21px;margin-top:6px">12 modules · accès à vie</div><div style="font-size:66px;font-weight:800;letter-spacing:-2px;margin-top:6px">497,00 €</div></div></div>
+    <div style="margin-top:28px;height:70px;border-radius:14px;background:#F3F4F6;color:#B5B8BF;font-size:22px;padding:22px">Email</div>
+    <div style="margin-top:14px;height:70px;border-radius:14px;background:#F3F4F6;color:#B5B8BF;font-size:22px;padding:22px">Carte bancaire</div>
+    <div style="margin-top:24px;height:94px;border-radius:16px;background:#111;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center">Payer 497 € →</div>
+    <div id="b60" class="h" style="position:absolute;right:-50px;top:-70px;width:160px;height:160px;border-radius:50%;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(47,102,240,.15)"><b style="font-size:66px;line-height:1">60</b><span class="mono" style="font-size:16px;font-weight:700;letter-spacing:2px">SECONDES</span></div>
+  </div></div>
+  <div class="rowc" style="top:820px"><div id="ttl" class="h" style="width:820px">
+    <div class="mono blue" style="font-size:22px;letter-spacing:5px;font-weight:700">TOUTE LA MÉTHODE</div>
+    <div style="font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1.05;margin-top:14px">Dossier vide</div>
+    <div class="serif blue" style="font-size:104px;line-height:1">→ reel fini</div>
+    <div style="display:flex;gap:14px;margin-top:30px">
+      <span class="pill card" style="padding:10px 20px;font-size:22px;font-weight:600">12 étapes</span><span class="pill card" style="padding:10px 20px;font-size:22px;font-weight:600">5 outils</span><span class="pill card" style="padding:10px 20px;font-size:22px;font-weight:600">3 prompts</span><span class="pill card" style="padding:10px 20px;font-size:22px;font-weight:600">~60 s</span></div></div></div>
+</div>
+
+<!-- ========== S1 APP DESKTOP 6.9 ========== -->
+<div id="s1" class="scene clip h" data-start="6.9" data-duration="5.4" data-track-index="2">
+  <div class="row" style="top:680px"><div id="s1c" class="card" style="width:780px;padding:34px;display:flex;align-items:center;gap:30px">
+    <div class="tile" style="width:150px;height:150px;background:#FBF1EC;border:none"><img src="assets/claude.png" style="width:96px"></div>
+    <div style="flex:1"><b style="font-size:46px">Claude</b><div style="color:var(--gray);font-size:22px">App desktop · Anthropic</div>
+      <div style="position:relative;height:64px;margin-top:16px">
+        <div id="s1prog" style="position:absolute;inset:0 auto 0 0;width:300px;border-radius:999px;background:#EEF0F5;overflow:hidden"><div id="s1bar" style="position:absolute;inset:0;background:#C9D7FB;transform-origin:left"></div>
+          <b id="s1pct" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:24px">3 %</b></div>
+        <div id="s1ring" class="h" style="position:absolute;left:60px;top:-48px;width:100px;height:100px;border-radius:50%;border:4px solid var(--blue)"></div><div id="s1open" class="h" style="position:absolute;left:0;top:0;width:220px;height:64px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:24px;letter-spacing:2px;display:flex;align-items:center;justify-content:center">OUVRIR</div>
+      </div></div></div></div>
+  <svg id="s1cur" class="h" style="position:absolute;left:0;top:0;z-index:9" width="46" height="56" viewBox="0 0 24 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
+  <div class="row" style="top:960px"><div id="s1tabs" class="pill h" style="background:#F1F2F5;padding:8px;gap:0;font-size:26px;font-weight:600;position:relative">
+    <span id="s1hl" style="position:absolute;left:8px;top:8px;width:200px;height:64px;border-radius:999px;background:#fff;border:2px solid var(--blue)"></span>
+    <span style="position:relative;width:200px;text-align:center;line-height:64px">Chat</span><span style="position:relative;width:200px;text-align:center;line-height:64px;color:var(--gray)">Cowork</span><span id="s1code" style="position:relative;width:200px;text-align:center;line-height:64px;color:var(--gray)">Code</span></div></div>
+  <div class="row" style="top:1090px"><div id="s1term" class="card h mono" style="width:780px;padding:30px 34px;font-size:24px;line-height:1.7">
+    <div style="font-family:Inter;font-weight:700;font-size:28px"><span style="color:#D97757">✳</span> Claude Code</div>
+    <div style="color:#6B7080">&gt; prêt · app desktop</div><div style="color:#6B7080">&gt; fichiers locaux : <span style="color:#22B356">on</span></div></div></div>
+  <div class="row" style="top:1320px"><div id="s1web" class="pill card h" style="padding:16px 26px;font-size:26px;color:var(--gray)">🌐 <s>claude.ai dans le navigateur</s>
+    <span id="s1x" style="width:44px;height:44px;border-radius:50%;background:#E5484D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">✕</span></div></div>
+</div>
+
+<!-- ========== S2 UN DOSSIER 11.9 ========== -->
+<div id="s2" class="scene clip h" data-start="11.9" data-duration="8.05" data-track-index="1">
+  <div id="s2top" class="row" style="top:700px"><div style="display:flex;flex-direction:column;align-items:center">
+    <span id="s2pc" class="pill h" style="background:#F1F2F5;font-size:20px;padding:6px 14px;color:#555;margin-bottom:18px">🖥 Ce PC</span>
+    <div id="s2f" class="folder h" style="transform-origin:center bottom"></div>
+    <div style="position:relative;height:44px;width:400px"><div id="s2n1" class="flab h" style="position:absolute;inset:0">Nouveau dossier</div><div id="s2n2" class="flab h" style="position:absolute;inset:0"><span style="background:var(--soft);border:2px solid var(--blue);border-radius:6px;padding:0 10px">Monteur IA</span></div></div>
+  </div></div>
+  <div id="s2tree" style="position:absolute;left:0;top:0">
+    <div id="s2v" style="position:absolute;left:588px;top:900px;width:4px;height:70px;background:var(--blue);transform-origin:top"></div>
+    <div id="s2h" style="position:absolute;left:330px;top:968px;width:520px;height:4px;background:var(--blue)"></div>
+    <div class="s2d" style="position:absolute;left:330px;top:968px;width:4px;height:60px;background:var(--blue);transform-origin:top"></div>
+    <div class="s2d" style="position:absolute;left:588px;top:968px;width:4px;height:60px;background:var(--blue);transform-origin:top"></div>
+    <div class="s2d" style="position:absolute;left:846px;top:968px;width:4px;height:60px;background:var(--blue);transform-origin:top"></div>
+  </div>
+  <div id="s2a" class="h" style="position:absolute;left:257px;top:1040px;width:150px"><div class="folder"><i>▶</i></div><div class="flab">Rushs</div></div>
+  <div id="s2b" class="h" style="position:absolute;left:515px;top:1040px;width:150px"><div class="folder"><i>★</i></div><div class="flab">Références</div></div>
+  <div id="s2c" class="h" style="position:absolute;left:773px;top:1040px;width:150px"><div class="folder"><i>↓</i></div><div class="flab">Exports</div></div>
+</div>
+
+<!-- ========== S3 CHAT LOCAL 19.52 ========== -->
+<div id="s3" class="scene clip h" data-start="19.52" data-duration="7" data-track-index="2">
+  <div class="row" style="top:640px"><div id="s3a" class="card h" style="width:800px;padding:26px 30px;display:flex;align-items:center;gap:22px">
+    <span style="width:56px;height:56px;border-radius:14px;background:var(--blue);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center">+</span>
+    <div><b style="font-size:30px">Nouvelle conversation Claude Code</b><div style="color:var(--gray);font-size:20px">Onglet Code · app desktop</div></div></div></div>
+  <div class="row" style="top:800px"><div id="s3t" class="pill h" style="background:#F1F2F5;padding:10px;gap:0;position:relative;font-size:30px;font-weight:600">
+    <span id="s3hl" style="position:absolute;left:10px;top:10px;width:330px;height:84px;border-radius:999px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08)"></span>
+    <span id="s3cl" style="position:relative;width:330px;text-align:center;line-height:84px">☁ Cloud</span><span id="s3lo" style="position:relative;width:330px;text-align:center;line-height:84px;color:var(--gray)">💻 Local</span></div></div>
+  <div class="row" style="top:950px"><div id="s3p" class="card h mono" style="width:800px;padding:22px 28px;font-size:26px;display:flex;align-items:center;gap:16px">
+    <span style="font-size:30px">📁</span><span id="s3path" style="flex:1;overflow:hidden;white-space:nowrap">~/Bureau/Monteur IA</span>
+    <span id="s3ok" class="h" style="width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:800">✓</span></div></div>
+  <div class="row" style="top:1090px"><div id="s3v" class="card h" style="width:800px;padding:28px 30px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="color:#D97757;font-size:30px">✳</span><b style="font-size:30px">Claude voit</b>
+      <span id="s3r" class="pill h" style="background:#E7F7EE;color:#22B356;font-size:20px;font-weight:700;padding:6px 14px">✓ Lecture</span>
+      <span id="s3w" class="pill h" style="background:#E7F7EE;color:#22B356;font-size:20px;font-weight:700;padding:6px 14px">✓ Écriture</span></div>
+    <div style="display:flex;gap:22px;margin-top:24px">
+      <div class="s3f" style="flex:1;border:1.5px solid #E4E6EB;border-radius:18px;padding:20px 0;display:flex;flex-direction:column;align-items:center"><div class="folder" style="transform:scale(.6);margin:-22px 0"><i>▶</i></div><div class="flab" style="font-size:20px">Rushs</div></div>
+      <div class="s3f" style="flex:1;border:1.5px solid #E4E6EB;border-radius:18px;padding:20px 0;display:flex;flex-direction:column;align-items:center"><div class="folder" style="transform:scale(.6);margin:-22px 0"><i>★</i></div><div class="flab" style="font-size:20px">Références</div></div>
+      <div class="s3f" style="flex:1;border:1.5px solid #E4E6EB;border-radius:18px;padding:20px 0;display:flex;flex-direction:column;align-items:center"><div class="folder" style="transform:scale(.6);margin:-22px 0"><i>↓</i></div><div class="flab" style="font-size:20px">Exports</div></div>
+    </div></div></div>
+</div>
+
+<!-- ========== S4 CINQ OUTILS 26.11 ========== -->
+<div id="s4" class="scene clip h" data-start="26.11" data-duration="13.15" data-track-index="1">
+  <div id="s4ring" style="position:absolute;left:280px;top:770px;width:620px;height:620px;border-radius:50%;border:2.5px dashed #D9DCE4"></div>
+  <svg style="position:absolute;inset:0" width="1080" height="1920">
+    <line class="s4l" id="s4l1" x1="590" y1="1080" x2="590" y2="790" stroke="#2F66F0" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s4l" id="s4l2" x1="590" y1="1080" x2="880" y2="990" stroke="#2F66F0" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s4l" id="s4l3" x1="590" y1="1080" x2="770" y2="1330" stroke="#2F66F0" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s4l" id="s4l4" x1="590" y1="1080" x2="410" y2="1330" stroke="#2F66F0" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s4l" id="s4l5" x1="590" y1="1080" x2="300" y2="990" stroke="#2F66F0" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div id="s4hub" style="position:absolute;left:500px;top:990px;width:180px;display:flex;flex-direction:column;align-items:center">
+    <div class="tile" style="width:180px;height:180px;border-radius:40px"><img src="assets/claude.png" style="width:110px"></div>
+    <div style="position:relative;margin-top:-22px;height:40px;width:170px">
+      <span class="s4c pill" style="position:absolute;left:0;right:0;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:20px;padding:7px 0">0/5 outils</span>
+      <span class="s4c pill h" style="position:absolute;left:0;right:0;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:20px;padding:7px 0">1/5 outils</span>
+      <span class="s4c pill h" style="position:absolute;left:0;right:0;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:20px;padding:7px 0">2/5 outils</span>
+      <span class="s4c pill h" style="position:absolute;left:0;right:0;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:20px;padding:7px 0">3/5 outils</span>
+      <span class="s4c pill h" style="position:absolute;left:0;right:0;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:20px;padding:7px 0">4/5 outils</span>
+      <span class="s4c pill h" style="position:absolute;left:0;right:0;justify-content:center;background:#22B356;color:#fff;font-weight:700;font-size:20px;padding:7px 0">5/5 outils ✓</span></div></div>
+  <div id="s4n1" class="h" style="position:absolute;left:490px;top:700px;width:200px;display:flex;flex-direction:column;align-items:center"><div class="tile"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#0B84F3"/><path d="M27 21 L50 35 L27 49 Z" fill="#fff"/></svg></div><b style="font-size:24px;margin-top:10px">Remotion</b><span id="s4d1" class="h blue" style="font-size:19px;font-weight:600">Construit la vidéo</span></div>
+  <div id="s4n2" class="h" style="position:absolute;left:800px;top:905px;width:200px;display:flex;flex-direction:column;align-items:center"><div class="tile"><svg width="74" height="74" viewBox="0 0 74 74"><rect x="4" y="14" width="66" height="46" rx="23" fill="#22C38E"/><path d="M28 27 L19 37 L28 47 M46 27 L55 37 L46 47" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b style="font-size:24px;margin-top:10px">HyperFrames</b><span id="s4d2" class="h blue" style="font-size:19px;font-weight:600">Animations</span></div>
+  <div id="s4n3" class="h" style="position:absolute;left:690px;top:1265px;width:200px;display:flex;flex-direction:column;align-items:center"><div class="tile"><img src="assets/ffmpeg.svg" style="width:74px"></div><b style="font-size:24px;margin-top:10px">FFmpeg</b><span id="s4d3" class="h blue" style="font-size:19px;font-weight:600">Coupe + export</span></div>
+  <div id="s4n4" class="h" style="position:absolute;left:310px;top:1265px;width:200px;display:flex;flex-direction:column;align-items:center"><div class="tile"><img src="assets/chatgpt.png" style="width:76px"></div><b style="font-size:24px;margin-top:10px">Whisper</b><span id="s4d4" class="h blue" style="font-size:19px;font-weight:600">Sous-titres</span></div>
+  <div id="s4n5" class="h" style="position:absolute;left:180px;top:905px;width:200px;display:flex;flex-direction:column;align-items:center"><div class="tile"><b style="color:#E5303B;font-size:44px;font-style:italic;font-weight:900;letter-spacing:-2px">dlp</b></div><b style="font-size:24px;margin-top:10px">yt-dlp</b><span id="s4d5" class="h blue" style="font-size:19px;font-weight:600">Télécharge les réf.</span></div>
+</div>
+
+<!-- ========== S5 UN PROMPT 38.83 ========== -->
+<div id="s5" class="scene clip h" data-start="38.83" data-duration="3.1" data-track-index="2">
+  <div class="row" style="top:680px"><div id="s5list" class="card h" style="width:760px;padding:30px 34px">
+    <b style="font-size:28px">Installation manuelle</b>
+    <div style="margin-top:16px;font-size:24px;color:#6B7080;line-height:2">
+      <div>☐ Installer Remotion à la main</div><div>☐ Installer HyperFrames à la main</div><div>☐ Installer FFmpeg à la main</div><div>☐ Installer Whisper à la main</div><div>☐ Installer yt-dlp à la main</div></div></div></div>
+  <div class="row" style="top:760px"><div id="s5p" class="card h" style="width:640px;padding:22px 26px;transform:rotate(-4deg)">
+    <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="background:var(--blue);color:#fff;font-size:17px;font-weight:700;padding:4px 10px;border-radius:6px">PROMPT 01</span><b style="font-size:28px">Tout installer</b></div>
+    <div style="color:#6B7080;font-size:21px;margin-top:10px">Installe Remotion, HyperFrames, FFmpeg, Whisper et yt-dlp, puis teste chacun.</div></div></div>
+  <div class="row" style="top:1080px"><div id="s5c" class="h" style="width:200px;height:200px;border-radius:50%;border:3px dashed #C9D3EE;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <img src="assets/claude.png" style="width:80px"><span id="s5st1" style="font-size:18px;color:var(--gray);margin-top:6px">Dépose le prompt</span></div></div>
+  <div class="row" style="top:1340px"><div id="s5bars" class="h" style="display:flex;gap:16px">
+    <div class="tile" style="width:110px;height:90px;flex-direction:column;gap:8px"><svg width="36" height="36" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#0B84F3"/><path d="M27 21 L50 35 L27 49 Z" fill="#fff"/></svg><i class="s5b" style="width:70px;height:6px;border-radius:3px;background:var(--blue);transform-origin:left"></i></div>
+    <div class="tile" style="width:110px;height:90px;flex-direction:column;gap:8px"><svg width="40" height="40" viewBox="0 0 74 74"><rect x="4" y="14" width="66" height="46" rx="23" fill="#22C38E"/></svg><i class="s5b" style="width:70px;height:6px;border-radius:3px;background:var(--blue);transform-origin:left"></i></div>
+    <div class="tile" style="width:110px;height:90px;flex-direction:column;gap:8px"><img src="assets/ffmpeg.svg" style="width:36px"><i class="s5b" style="width:70px;height:6px;border-radius:3px;background:var(--blue);transform-origin:left"></i></div>
+    <div class="tile" style="width:110px;height:90px;flex-direction:column;gap:8px"><img src="assets/chatgpt.png" style="width:36px"><i class="s5b" style="width:70px;height:6px;border-radius:3px;background:var(--blue);transform-origin:left"></i></div>
+    <div class="tile" style="width:110px;height:90px;flex-direction:column;gap:8px"><b style="color:#E5303B;font-size:24px;font-style:italic;font-weight:900">dlp</b><i class="s5b" style="width:70px;height:6px;border-radius:3px;background:var(--blue);transform-origin:left"></i></div>
+  </div></div>
+</div>
+
+<!-- ========== S6 TES GOÛTS 41.51 ========== -->
+<div id="s6" class="scene clip h" data-start="41.51" data-duration="7.6" data-track-index="1">
+  <div class="row" style="top:640px"><div id="s6b" style="width:800px;height:560px;border-radius:24px;background:#EFE5CF;box-shadow:0 26px 60px rgba(80,60,20,.12);position:relative">
+    <span class="mono" style="position:absolute;left:26px;top:20px;font-size:18px;letter-spacing:4px;color:#A08D63;font-weight:700">MES GOÛTS</span>
+    <div id="s6u" class="pill" style="position:absolute;left:250px;top:240px;background:#fff;padding:16px 30px;font-size:30px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.06)">Goût : <span class="serif" style="color:#8B7347;font-size:36px">inconnu ?</span></div>
+    <div class="pol h" style="position:absolute;left:60px;top:60px;transform:rotate(-6deg)"><div class="pin"></div><div class="ph" style="background:#1D2A4A"><img src="assets/head.png"></div></div>
+    <div class="pol h" style="position:absolute;left:310px;top:44px;transform:rotate(4deg)"><div class="pin"></div><div class="ph" style="background:linear-gradient(135deg,#F28B6B 0 45%,#F3C74E 45%)"><img src="assets/head.png"></div></div>
+    <div class="pol h" style="position:absolute;left:560px;top:66px;transform:rotate(-3deg)"><div class="pin"></div><div class="ph" style="background:#2F66F0"><img src="assets/head.png"></div></div>
+    <div class="pol h" style="position:absolute;left:180px;top:300px;transform:rotate(5deg)"><div class="pin"></div><div class="ph" style="background:#3B2A22"><img src="assets/head.png"></div></div>
+    <div class="pol h" style="position:absolute;left:440px;top:310px;transform:rotate(-5deg)"><div class="pin"></div><div class="ph" style="background:#E9EAEE"><img src="assets/head.png"></div></div>
+  </div></div>
+  <svg style="position:absolute;inset:0" width="1080" height="1920">
+    <line class="s6s" x1="330" y1="720" x2="590" y2="1250" stroke="#E5484D" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s6s" x1="580" y1="700" x2="590" y2="1250" stroke="#E5484D" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s6s" x1="830" y1="720" x2="590" y2="1250" stroke="#E5484D" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s6s" x1="450" y1="960" x2="590" y2="1250" stroke="#E5484D" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line class="s6s" x1="710" y1="970" x2="590" y2="1250" stroke="#E5484D" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div class="row" style="top:1240px"><div id="s6p" class="card h" style="width:760px;padding:22px 26px">
+    <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="background:var(--blue);color:#fff;font-size:17px;font-weight:700;padding:4px 10px;border-radius:6px">PROMPT 02</span><b style="font-size:28px">Apprends mes goûts ·</b>
+      <span style="position:relative;width:110px;height:36px;font-size:28px;font-weight:700"><span class="s6n" style="position:absolute;left:0">0 lien</span><span class="s6n h" style="position:absolute;left:0">2 liens</span><span class="s6n h blue" style="position:absolute;left:0">5 liens</span></span></div>
+    <div style="color:#6B7080;font-size:21px;margin-top:8px">Étudie ces vidéos : rythme, sous-titres, couleurs et animations.</div></div></div>
+</div>
+
+<!-- ========== S7 LA LIGNE CLÉ 48.69 ========== -->
+<div id="s7" class="scene clip h" data-start="48.69" data-duration="4.85" data-track-index="2">
+  <div class="row" style="top:660px"><div id="s7c" class="card mono" style="width:820px;padding:0 0 22px;font-size:24px;overflow:hidden">
+    <div style="padding:16px 26px;border-bottom:1.5px solid #ECEDF1;font-size:19px;color:#6B7080;font-weight:600">prompt-02.md</div>
+    <div class="s7l" style="padding:10px 26px"><span style="color:#B5B8BF;margin-right:22px">1</span># Apprends mes goûts</div>
+    <div class="s7l" style="padding:10px 26px"><span style="color:#B5B8BF;margin-right:22px">2</span>Étudie ces 5 vidéos : rythme,</div>
+    <div class="s7l" style="padding:10px 26px"><span style="color:#B5B8BF;margin-right:22px">3</span>sous-titres, couleurs, animations.</div>
+    <div id="s7k" style="padding:10px 26px;font-weight:800;position:relative"><span id="s7kbg" style="position:absolute;inset:0;background:var(--soft);border-left:5px solid var(--blue);opacity:0"></span><span style="position:relative"><span style="color:#B5B8BF;margin-right:22px">4</span><span id="s7star" class="h" style="color:#F3B21B">★ </span>Inspire-toi d'elles, ne copie pas.</span></div>
+    <div id="s7m" class="h" style="height:0;overflow:hidden"><div style="padding:10px 26px;background:#FDECEC;color:#C93A3F"><span style="margin-right:22px">−</span>copie-les</div><div style="padding:10px 26px;background:#E7F7EE;color:#1E9A4B"><span style="margin-right:22px">+</span>inspire-toi d'elles</div></div>
+    <div class="s7l" style="padding:10px 26px"><span style="color:#B5B8BF;margin-right:22px">5</span>Garde mon visage, ma voix, ma marque.</div>
+  </div></div>
+</div>
+
+<!-- ========== S8 SORTIR DU LOT 53.10 ========== -->
+<div id="s8" class="scene clip h" data-start="53.1" data-duration="3.2" data-track-index="1">
+  <div class="row" style="top:820px"><div style="display:flex;gap:18px;align-items:flex-end">
+    <div class="ph8 h"><div class="scr"><i></i><span>PAREIL</span></div><em>pareil</em></div>
+    <div class="ph8 h"><div class="scr"><i></i><span>PAREIL</span></div><em>pareil</em></div>
+    <div class="ph8 h"><div class="scr"><i></i><span>PAREIL</span></div><em>pareil</em></div>
+    <div class="ph8 h" id="s8y"><div class="scr" style="position:relative"><i></i><span>PAREIL</span>
+      <div id="s8yc" style="position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#F28B6B 0 35%,#F3C74E 35% 60%,#2F66F0 60%);opacity:0;display:flex;align-items:center;justify-content:center"><img src="assets/head.png" style="width:90px;background:#fff;border-radius:50%;padding:6px 10px"></div></div>
+      <em id="s8yl" style="position:relative"><span id="s8t1">pareil</span><b id="s8t2" class="h" style="position:absolute;left:50%;top:-2px;transform:translateX(-50%);background:var(--blue);color:#fff;border-radius:999px;padding:3px 14px;font-style:normal;white-space:nowrap">le tien</b></em></div>
+    <div class="ph8 h"><div class="scr"><i></i><span>PAREIL</span></div><em>pareil</em></div>
+  </div></div>
+  <div id="s8mag" class="h" style="position:absolute;left:180px;top:860px;width:150px;height:150px;border-radius:50%;border:8px solid #222;box-shadow:inset 0 0 0 6px rgba(255,255,255,.4)"><div style="position:absolute;right:-50px;bottom:-40px;width:70px;height:14px;background:#222;border-radius:7px;transform:rotate(45deg)"></div></div>
+</div>
+
+<!-- ========== S9 FILME ET DÉPOSE 55.88 ========== -->
+<div id="s9" class="scene clip h" data-start="55.88" data-duration="6.3" data-track-index="2">
+  <div class="row" style="top:660px"><div id="s9cam" class="h" style="width:760px;height:500px;border-radius:24px;background:linear-gradient(180deg,#F4F3EE,#E6E5DE);box-shadow:0 26px 60px rgba(25,35,80,.1);position:relative">
+    <span class="mono" style="position:absolute;left:24px;top:20px;font-size:20px;font-weight:700;color:#333"><span style="color:#E5484D">●</span> REC <span id="s9tc">00:55</span></span>
+    <div style="position:absolute;left:230px;top:80px;width:300px;height:300px;border-radius:50%;border:4px solid var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff"><div id="t9" class="talk" style="width:180px;height:237px"></div></div>
+    <i style="position:absolute;left:18px;bottom:18px;width:40px;height:40px;border-left:3px solid #fff;border-bottom:3px solid #fff"></i><i style="position:absolute;right:18px;bottom:18px;width:40px;height:40px;border-right:3px solid #fff;border-bottom:3px solid #fff"></i>
+    <i style="position:absolute;right:18px;top:18px;width:40px;height:40px;border-right:3px solid #fff;border-top:3px solid #fff"></i></div></div>
+  <div class="row" style="top:760px"><div id="s9file" class="pill card h mono" style="padding:12px 22px;font-size:22px;border-radius:12px"><span style="background:#111;color:#fff;border-radius:6px;padding:2px 9px;font-size:16px">▶</span>clip_001.mp4</div></div>
+  <div id="s9fold" class="h" style="position:absolute;left:440px;top:1000px;width:240px;display:flex;flex-direction:column;align-items:center">
+    <div id="s9ring" style="position:absolute;top:-30px;width:200px;height:200px;border-radius:50%;border:4px solid var(--blue);opacity:0"></div>
+    <div class="folder" style="transform:scale(1.2)"><i>▶</i></div><div class="flab" style="margin-top:22px">Rushs</div></div>
+  <div id="s9p" class="card h" style="position:absolute;left:600px;top:1260px;width:440px;padding:20px 22px">
+    <div style="display:flex;align-items:center;gap:10px"><span class="mono" style="background:var(--blue);color:#fff;font-size:16px;font-weight:700;padding:4px 9px;border-radius:6px">PROMPT 03</span><b style="font-size:26px">Monter</b></div>
+    <div style="color:#6B7080;font-size:20px;margin-top:8px">Coupe les blancs, ajoute sous-titres + musique, prépare pour validation.</div></div>
+</div>
+
+<!-- ========== S10 CLAUDE MONTE 61.74 ========== -->
+<div id="s10" class="scene clip h" data-start="61.74" data-duration="4.65" data-track-index="1">
+  <div id="s10st" style="position:absolute;left:590px;top:1000px;width:0;height:0;perspective:2000px">
+    <div style="position:absolute;left:-330px;top:-260px;width:660px;height:520px;transform:rotateX(56deg) rotateZ(-32deg);transform-style:preserve-3d">
+      <div class="lay" id="L0" style="transform:translateZ(0px)"><div style="position:absolute;left:250px;top:150px;width:170px;height:220px;opacity:.5"><img src="assets/head.png" style="width:170px"></div></div>
+      <div class="lay h" id="L1" style="transform:translateZ(90px)"><span class="lt">Audio</span>
+        <div id="wave" style="position:absolute;left:40px;right:40px;top:200px;height:120px;display:flex;align-items:center;gap:6px"></div></div>
+      <div class="lay h" id="L2" style="transform:translateZ(180px)"><span class="lt">Sous-titres</span>
+        <div style="position:absolute;left:120px;top:210px;display:flex;gap:16px;font-weight:800;font-size:40px"><span style="background:#fff;border:2px solid #ddd;border-radius:10px;padding:4px 14px">Coupe</span><span style="color:var(--gray);padding:4px 0">les</span><span style="background:var(--blue);color:#fff;border-radius:10px;padding:4px 14px">blancs</span></div></div>
+      <div class="lay h" id="L3" style="transform:translateZ(270px);background:linear-gradient(135deg,#4D82F7,#2F66F0);border-color:#2F66F0"><span class="lt" style="background:#fff;color:var(--blue)">Musique</span>
+        <div style="position:absolute;left:180px;top:190px;font-size:90px;color:#fff;letter-spacing:30px">♪♫♪</div></div>
+    </div></div>
+  <div class="row" style="top:760px"><div id="s10r" class="h" style="display:flex;flex-direction:column;align-items:center">
+    <div style="width:540px;height:340px;border-radius:22px;border:3px solid var(--blue);background:linear-gradient(180deg,#F4F3EE,#E6E5DE);position:relative;display:flex;align-items:center;justify-content:center">
+      <span class="mono" style="position:absolute;left:18px;top:14px;font-size:18px;font-weight:700"><span style="color:#E5484D">●</span> REC 00:04</span>
+      <div style="width:210px;height:210px;border-radius:50%;border:4px solid var(--blue);background:#fff;overflow:hidden;display:flex;justify-content:center;align-items:center"><div id="t10" class="talk" style="width:126px;height:166px"></div></div></div>
+    <span class="pill card" style="margin-top:22px;padding:14px 26px;font-size:26px;font-weight:700"><span style="color:#22B356">✓</span> Prêt pour ta validation</span></div></div>
+</div>
+
+<!-- ========== S11 RETOURS 65.98 ========== -->
+<div id="s11" class="scene clip h" data-start="65.98" data-duration="4.9" data-track-index="2">
+  <div id="s11ph" style="position:absolute;left:190px;top:650px;width:380px;height:680px;border-radius:40px;background:linear-gradient(180deg,#fff,#EEF2FB);border:1.5px solid #E1E4EC;box-shadow:0 30px 60px rgba(25,35,80,.1);overflow:hidden">
+    <div style="position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center"><b id="s11hook" style="border:3px solid #E5484D;border-radius:8px;padding:4px 14px;font-size:30px;font-weight:900;letter-spacing:1px;background:#fff">L'ACCROCHE</b></div>
+    <div id="t11" class="talk" style="width:280px;height:368px;position:absolute;left:50px;bottom:-40px"></div></div>
+  <div id="s11rec" class="pill card h" style="position:absolute;left:600px;top:760px;padding:12px 20px;font-size:22px"><span style="width:40px;height:40px;border-radius:50%;background:#E5484D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">🎙</span><span style="letter-spacing:3px;color:#C6CAD3">••••••••••••</span></div>
+  <div id="s11v" class="h" style="position:absolute;left:600px;top:840px;width:420px">
+    <div class="pill" style="background:var(--blue);padding:14px 22px;gap:12px;box-shadow:0 14px 30px rgba(47,102,240,.3)"><span style="width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center">▶</span>
+      <span id="s11w" style="display:flex;gap:5px;align-items:center;height:44px"></span></div>
+    <div class="serif" style="font-size:34px;margin-top:14px;color:#333">« mets l'accroche plus grosse »</div></div>
+</div>
+
+<!-- ========== S12 REEL FINI 70.46 ========== -->
+<div id="s12" class="scene clip h" data-start="70.46" data-duration="3.45" data-track-index="1">
+  <div id="s12l" style="position:absolute;left:140px;top:600px;width:520px">
+    <div id="s12line" style="position:absolute;left:21px;top:22px;width:4px;height:780px;background:#E3E4E8"></div>
+    <div id="s12fill" style="position:absolute;left:21px;top:22px;width:4px;height:780px;background:var(--blue);transform-origin:top"></div>
+  </div>
+  <div id="s12ph" class="h" style="position:absolute;left:700px;top:880px;width:230px;height:420px;border-radius:30px;background:linear-gradient(180deg,#3D74F5,#2353D8);transform:rotate(8deg);box-shadow:0 30px 60px rgba(47,102,240,.35);display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div style="width:130px;height:130px;border-radius:50%;background:#fff;overflow:hidden;display:flex;justify-content:center"><img src="assets/head.png" style="width:96px;margin-top:14px"></div>
+    <b style="color:#fff;margin-top:20px;font-size:22px;letter-spacing:1px">REEL FINI ✓</b></div>
+</div>
+
+<!-- ========== S13 OUTILS / GOÛT 73.49 ========== -->
+<div id="s13" class="scene clip h" data-start="73.49" data-duration="2.85" data-track-index="2">
+  <div class="rowc" style="top:640px"><div style="display:flex;gap:26px;position:relative">
+    <div id="s13a" class="card h" style="width:360px;height:640px;padding:24px;display:flex;flex-direction:column;align-items:center">
+      <span class="mono" style="align-self:flex-start;font-size:17px;letter-spacing:3px;color:var(--gray);font-weight:700">OUTILS</span>
+      <div style="display:flex;flex-direction:column;gap:22px;align-items:center;margin-top:24px">
+        <svg width="56" height="56" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#0B84F3"/><path d="M27 21 L50 35 L27 49 Z" fill="#fff"/></svg>
+        <svg width="60" height="50" viewBox="0 4 74 66"><rect x="4" y="14" width="66" height="46" rx="23" fill="#22C38E"/><path d="M28 27 L19 37 L28 47 M46 27 L55 37 L46 47" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <img src="assets/ffmpeg.svg" style="width:56px"><img src="assets/chatgpt.png" style="width:56px"><b style="color:#E5303B;font-size:32px;font-style:italic;font-weight:900">dlp</b></div>
+      <div id="s13cut" style="position:absolute;left:-40px;right:0;top:330px;border-top:3px dashed #222;transform-origin:left"></div>
+      <span id="s13sc" class="h" style="position:absolute;left:-60px;top:302px;font-size:46px">✂</span>
+      <div style="margin-top:auto;font-size:24px;font-weight:600">font la coupe</div></div>
+    <div id="s13b" class="card h" style="width:360px;height:640px;padding:24px;display:flex;flex-direction:column;align-items:center">
+      <span class="mono" style="align-self:flex-start;font-size:17px;letter-spacing:3px;color:var(--blue);font-weight:700">TON GOÛT</span>
+      <div style="font-size:72px;font-weight:800;margin-top:20px">Aa<span class="serif blue" style="font-weight:400">Aa</span></div>
+      <div style="display:flex;gap:10px;margin-top:10px"><i style="width:30px;height:30px;border-radius:50%;background:#2F66F0"></i><i style="width:30px;height:30px;border-radius:50%;background:#1D3FB0"></i><i style="width:30px;height:30px;border-radius:50%;background:#8FB0FA"></i><i style="width:30px;height:30px;border-radius:50%;background:#F3C74E"></i><i style="width:30px;height:30px;border-radius:50%;background:#111"></i></div>
+      <svg width="250" height="90" style="margin-top:14px"><path d="M10 80 C 90 80, 120 20, 240 10" stroke="#2F66F0" stroke-width="4" fill="none"/></svg>
+      <div id="t13" class="talk" style="width:170px;height:224px;margin-top:6px"></div>
+      <div class="serif blue" style="margin-top:auto;font-size:34px">fait le reste</div></div>
+  </div></div>
+</div>
+
+<!-- ========== S14 CTA COMMENTE 76.06 ========== -->
+<div id="s14" class="scene clip h" data-start="76.06" data-duration="2.25" data-track-index="1">
+  <div class="rowc" style="top:600px"><div id="s14h" class="talk" style="width:240px;height:316px;"></div></div>
+  <div class="rowc" style="top:960px"><div id="s14bar" class="pill card h" style="width:760px;padding:16px 18px;justify-content:space-between">
+    <img src="assets/instagram.jpg" style="width:52px;border-radius:12px"><span id="s14in" style="flex:1;font-size:34px;font-weight:800;letter-spacing:4px;padding-left:14px"></span>
+    <span style="width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px">➤</span></div></div>
+  <div class="rowc" style="top:1110px"><div id="s14keys" style="display:flex;gap:14px"></div></div>
+  <div class="rowc" style="top:1290px"><div id="s14dm" class="pill card h" style="width:700px;padding:18px 22px;border-radius:22px;gap:16px">
+    <img src="assets/instagram.jpg" style="width:56px;border-radius:14px"><div style="flex:1"><b style="font-size:26px">m.tech</b><div style="font-size:22px;color:#555">t'a envoyé les 3 prompts ✨</div></div>
+    <span class="mono" style="display:flex;gap:6px;font-size:16px"><b style="border:2px solid var(--blue);border-radius:6px;padding:4px 7px;color:var(--blue)">01</b><b style="background:var(--blue);color:#fff;border-radius:6px;padding:4px 7px">02</b><b style="border:2px solid var(--blue);border-radius:6px;padding:4px 7px;color:var(--blue)">03</b></span></div></div>
+</div>
+
+<!-- ========== S15 ABONNE-TOI 77.98 ========== -->
+<div id="s15" class="scene clip h" data-start="77.98" data-duration="3.62" data-track-index="2">
+  <div class="rowc" style="top:620px"><div id="s15ring" style="width:280px;height:280px;border-radius:50%;padding:9px;background:conic-gradient(from 200deg,#F58529,#DD2A7B,#8134AF,#515BD4,#F58529)">
+    <div style="width:100%;height:100%;border-radius:50%;background:#fff;border:6px solid #fff;overflow:hidden;display:flex;justify-content:center;align-items:center"><div id="t15" class="talk" style="width:160px;height:211px"></div></div></div></div>
+  <span id="s15plus" class="pill h" style="position:absolute;left:700px;top:640px;background:var(--blue);color:#fff;font-weight:700;font-size:22px;padding:8px 16px">+1 abonné</span>
+  <div class="rowc" style="top:930px"><b id="s15hd" style="font-size:58px;letter-spacing:-1px">@m.tech</b></div>
+  <div class="rowc" style="top:1010px"><span style="font-size:24px;color:var(--gray)">M.TECH · Maison de la tech</span></div>
+  <div class="rowc" style="top:1090px"><div style="position:relative;width:300px;height:80px">
+    <div id="s15f" class="pill" style="position:absolute;inset:0;justify-content:center;background:var(--blue);color:#fff;font-size:30px;font-weight:700">S'abonner</div>
+    <div id="s15d" class="pill card h" style="position:absolute;inset:0;justify-content:center;font-size:30px;font-weight:700"><span style="color:#22B356">✓</span> Abonné</div>
+    <svg id="s15cur" class="h" style="position:absolute;left:200px;top:40px" width="46" height="56" viewBox="0 0 24 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div>
+  <div class="rowc" style="top:1240px"><div id="s15ep" class="card h" style="width:700px;padding:20px 24px;display:flex;align-items:center;gap:20px">
+    <div style="position:relative;width:70px;height:70px"><span id="s15lock" style="position:absolute;inset:0;border-radius:16px;background:#F3EEE2;display:flex;align-items:center;justify-content:center;font-size:30px">🔒</span>
+      <span id="s15play" class="h" style="position:absolute;inset:0;border-radius:16px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px">▶</span></div>
+    <div style="flex:1"><div class="mono" style="font-size:16px;letter-spacing:3px;color:var(--gray);font-weight:700">PROCHAIN ÉPISODE</div><div class="serif" style="font-size:42px">Mon style de montage</div></div>
+    <div style="position:relative;width:150px;height:30px;font-size:20px;font-weight:700"><span id="s15l1" style="position:absolute;right:0;color:var(--gray)">Verrouillé</span><span id="s15l2" class="h blue" style="position:absolute;right:0">Débloqué ✨</span></div></div></div>
+</div>
+
+<!-- ========== RAIL ========== -->
+<div id="rail" class="clip" data-start="6.4" data-duration="64.4" data-track-index="5">
+  <div id="railG"></div><div id="railB"></div>
+  <div id="mk"><div id="mkDash"></div><div id="mkHead"><div id="mkT" class="talk" style="width:60px;height:79px"></div></div></div>
+  <span class="lab pill h"><b>01</b>App desktop</span><span class="lab pill h"><b>02</b>Un dossier</span><span class="lab pill h"><b>03</b>Chat local</span>
+  <span class="lab pill h"><b>04</b>Cinq outils</span><span class="lab pill h"><b>05</b>Un prompt</span><span class="lab pill h"><b>06</b>Tes goûts</span>
+  <span class="lab pill h"><b>07</b>La ligne clé</span><span class="lab pill h"><b>08</b>Sortir du lot</span><span class="lab pill h"><b>09</b>Filme et dépose</span>
+  <span class="lab pill h"><b>10</b>Claude monte</span><span class="lab pill h"><b>11</b>Retours</span>
+</div>
+
+<!-- ========== SOUS-TITRES ========== -->
+<div id="capl" class="clip" data-start="0" data-duration="81.6" data-track-index="6"><div id="caps"></div></div>
+</div>
+
+<style>
+.pol{background:#fff;padding:12px 12px 34px;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.pol .ph{width:170px;height:150px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
+.pol .ph img{width:110px;margin-bottom:-20px;background:#fff;border-radius:50% 50% 0 0}
+.talk{background:url("assets/talk.webp") 0 0/1200% 600% no-repeat}
+.pin{position:absolute;left:50%;top:-12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#E5484D;box-shadow:0 3px 6px rgba(0,0,0,.25);z-index:2}
+.ph8{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ph8 .scr{width:150px;height:270px;border-radius:22px;background:#1E1F24;border:5px solid #2A2B31;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ph8 .scr i{width:56px;height:56px;border-radius:50%;background:#3A3B42}
+.ph8 .scr span{font-family:JBM;font-size:14px;font-weight:700;background:#F3C74E;color:#111;padding:2px 8px;border-radius:4px}
+.ph8 em{font-style:normal;font-size:20px;color:var(--gray);font-weight:600}
+.lay{position:absolute;inset:0;border-radius:26px;background:rgba(255,255,255,.92);border:2px solid #D5DDF3;box-shadow:0 30px 50px rgba(25,35,80,.12)}
+.lt{position:absolute;left:24px;top:20px;background:var(--blue);color:#fff;font-size:22px;font-weight:700;border-radius:999px;padding:6px 16px}
+.wb{flex:1;background:var(--blue);border-radius:4px}
+.wb.cut{background:#E5484D}
+.key{width:76px;height:84px;border-radius:14px;background:#fff;border:1.5px solid #DADDE5;box-shadow:0 6px 0 #DADDE5;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800}
+.chkrow{position:absolute;left:0;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:600;color:#B7BAC2}
+.chkrow .c{width:46px;height:46px;border-radius:50%;border:3px solid #D5D8DF;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800}
+</style>
+<script>
+const T=81.6, tl=gsap.timeline({paused:true});
+const P=(s,t,o={})=>tl.fromTo(s,{autoAlpha:0,scale:.5},Object.assign({autoAlpha:1,scale:1,duration:.45,ease:'back.out(2)'},o),t);
+const R=(s,t,o={})=>tl.fromTo(s,{autoAlpha:0,y:50},Object.assign({autoAlpha:1,y:0,duration:.5,ease:'power3.out'},o),t);
+const C=(s,t)=>tl.fromTo(s,{autoAlpha:0,x:-260,rotationY:-35,filter:'blur(10px)'},{autoAlpha:1,x:0,rotationY:0,filter:'blur(0px)',duration:.55,ease:'back.out(1.3)',transformPerspective:1400},t).set(s,{filter:'none'},t+.56);
+const O=(s,t,d=.25)=>tl.to(s,{autoAlpha:0,duration:d},t);
+const S=(a,b,t)=>{tl.set(a,{autoAlpha:0},t);tl.set(b,{autoAlpha:1},t)};
+function scene(id,t0,t1){
+  tl.fromTo(id,{autoAlpha:0,y:420,filter:'blur(12px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.5,ease:'power3.out'},t0);
+  tl.set(id,{filter:'none'},t0+.52);
+  if(t1){tl.set(id,{filter:'blur(0px)'},t1-.08);tl.to(id,{autoAlpha:0,y:-420,filter:'blur(12px)',duration:.42,ease:'power2.in'},t1-.05);}
+}
+tl.to('#grid',{y:-72*4,duration:T,ease:'none'},0);
+
+/* ---------- SOUS-TITRES ---------- */
+const CAPS=`0|Tout .16|le .32|!monde .48|*monte .66|ses .84|!vidéos
+1.08|avec 1.36|!Claude 1.62|en 1.70|ce 1.80|moment.
+2.20|Mais 2.24|la 2.34|plupart 2.58|*cachent 3.12|la 3.22|!méthode
+3.52|derrière 3.72|une 3.94|*formation 4.28|!payante.
+4.94|Donne-moi 5.20|*60 5.50|!secondes
+6.02|et 6.14|je 6.24|te 6.30|montre 6.44|*tout.
+6.90|D'abord 7.42|tu 7.48|*télécharges
+7.94|l'application 8.38|!Claude 8.74|sur 8.88|ton 9.02|ordi
+9.53|et 9.60|tu 9.76|ouvres 9.98|!Claude 10.38|*Code 10.54|dedans.
+11.06|Pas 11.12|dans 11.22|le 11.30|*navigateur.
+11.90|Ensuite, 12.42|tu 12.50|crées 12.68|un 12.80|*dossier
+13.10|sur 13.26|ton 13.38|!ordinateur
+13.90|qui 14.02|s'appelle 14.38|!Monteur 14.95|*IA.
+15.66|Et 15.70|dedans, 16.16|tu 16.22|ajoutes 16.54|*trois 16.80|!sous-dossiers.
+17.50|*Rushs, 18.06|*Références 18.58|et 18.90|*Exports.
+19.52|Tu 19.60|lances 19.76|une 19.94|nouvelle 20.10|!conversation
+20.54|!Claude 20.98|*Code,
+21.52|tu 21.58|choisis 21.86|*Local
+22.14|et 22.56|tu 22.68|sélectionnes 23.18|ce 23.26|!dossier.
+23.74|Là, 24.22|Claude 24.36|peut 24.52|*voir
+24.80|et 25.04|*utiliser 25.36|tes 25.60|!fichiers.
+26.11|Maintenant, 26.58|il 26.64|lui 26.74|faut 26.90|des 27.02|*outils
+27.38|pour 27.56|vraiment 27.86|!monter.
+28.34|Il 28.40|t'en 28.56|faut 28.66|*cinq.
+28.96|*Remotion 29.60|et 29.82|*HyperFrames
+30.36|construisent 30.90|la 31.00|!vidéo
+31.30|et 31.52|les 31.64|*animations.
+32.52|*FFmpeg 32.88|s'occupe 33.18|de 33.32|*couper
+33.68|et 33.90|!d'exporter.
+34.62|*Whisper 35.16|crée 35.28|les 35.42|*sous-titres.
+36.02|Et 36.10|*yt-dlp 37.02|télécharge
+37.70|tes 37.84|vidéos 38.10|de 38.22|*référence.
+38.83|Et 38.90|tu 39.00|n'installes 39.30|!rien
+39.62|!toi-même.
+40.26|Tu 40.34|*colles 40.60|juste 40.82|ce 41.08|*prompt.
+41.51|Là, 41.96|!Claude 42.18|sait 42.42|!monter,
+42.93|mais 43.02|il 43.06|ne 43.16|connaît 43.38|!pas
+43.52|encore 43.70|tes 43.88|*goûts.
+44.21|Donc 44.65|tu 44.72|choisis 45.02|*trois 45.26|à 45.44|*cinq 45.68|!vidéos
+46.00|dans 46.16|le 46.26|*style 46.44|que 46.60|tu 46.72|veux
+46.90|et 47.18|tu 47.34|colles 47.56|les 47.68|*liens
+47.86|dans 48.06|ce 48.24|!prompt.
+48.69|La 48.78|ligne 48.94|la 49.06|plus 49.24|*importante,
+49.90|c'est 50.08|celle 50.22|qui 50.40|!dit
+50.80|*Inspire-toi 51.34|de 51.48|ces 51.62|vidéos,
+52.22|ne 52.34|les 52.48|*copie 52.76|!pas.
+53.10|C'est 53.30|ça 53.48|qui 53.66|fait 53.80|que 53.92|tes 54.02|!montages
+54.34|ne 54.48|ressemblent 54.78|pas 55.04|à 55.16|ceux 55.28|de 55.38|*tout_le_monde.
+55.88|!Dernière 56.18|*étape.
+56.69|Tu 56.76|*filmes 57.12|comme 57.22|d'habitude
+57.64|et 57.94|tu 58.08|*glisses 58.36|le 58.46|fichier 58.76|!brut
+58.96|dans 59.18|ton 59.30|dossier 59.62|*Rushs.
+60.23|Puis 60.63|tu 60.72|utilises 61.08|ce 61.28|!prompt.
+61.74|Claude 62.00|coupe 62.22|les 62.36|*blancs,
+62.83|ajoute 63.06|les 63.16|!sous-titres
+63.60|et 63.68|la 63.78|*musique
+64.10|et 64.42|te 64.54|prépare 65.01|!tout
+65.08|pour 65.26|que 65.36|tu 65.48|*valides.
+65.98|Si 66.08|un 66.16|truc 66.28|ne 66.42|te 66.50|!plaît 66.70|pas,
+67.06|tu 67.14|lui 67.24|dis 67.40|avec 67.56|*tes_mots.
+68.20|Genre,
+68.70|mets 68.80|*l'accroche 69.12|plus 69.26|!grosse
+69.74|et 69.80|il 69.90|!corrige.
+70.46|Voilà 70.62|toute 70.96|la 71.12|*méthode.
+71.68|D'un 71.82|dossier 72.14|*vide
+72.38|à 72.66|un 72.76|reel 72.94|*fini.
+73.49|Les 73.58|!outils 73.88|font 74.04|la 74.14|*coupe,
+74.60|mais 74.70|c'est 74.90|ton 75.08|*goût
+75.30|qui 75.40|fait 75.56|le 75.62|!reste.
+76.06|!Commente
+76.30|*MONTAGE
+76.64|et 76.92|je 77.00|t'envoie 77.24|les 77.32|*trois 77.48|*prompts.
+77.98|Et 78.04|*abonne-toi,
+78.75|parce 78.84|que 78.94|la 79.02|prochaine 79.26|!fois,
+79.74|je 79.82|te 79.92|montre 80.14|mon 80.32|!propre
+80.62|*style 80.94|de 81.08|!montage.`;
+const capsEl=document.getElementById('caps');
+const chunks=CAPS.trim().split('\n').map((line,i)=>{
+  const el=document.createElement('div');el.className='chunk';el.id='c'+i;
+  const toks=line.trim().split(' ').map((tk,j)=>{const [t,w]=tk.split('|');let cls='w',txt=w;
+    if(w[0]==='*'){cls+=' k';txt=w.slice(1)}else if(w[0]==='!'){cls+=' b';txt=w.slice(1)}
+    const s=document.createElement('span');s.className=cls;s.id='c'+i+'w'+j;s.textContent=txt.replace(/_/g,' ');el.appendChild(s);return {t:parseFloat(t),id:s.id}});
+  capsEl.appendChild(el);return {el:'#c'+i,toks};
+});
+chunks.forEach((c,i)=>{
+  const t0=c.toks[0].t;tl.set(c.el,{autoAlpha:1},Math.max(0,t0-.04));
+  c.toks.forEach(k=>tl.fromTo('#'+k.id,{opacity:0,y:18},{opacity:1,y:0,duration:.22,ease:'power2.out'},Math.max(0,k.t-.04)));
+  const nx=chunks[i+1];if(nx)tl.to(c.el,{autoAlpha:0,y:-14,duration:.12},nx.toks[0].t-.1);
+});
+
+/* ---------- S0 INTRO ---------- */
+tl.fromTo('#live',{autoAlpha:0,y:-30},{autoAlpha:1,y:0,duration:.45,ease:'back.out(1.6)'},0);
+tl.fromTo('#bighead',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.55,ease:'back.out(1.8)'},.05);
+const cnt={v:1284069};tl.to(cnt,{v:1284491,duration:2.1,ease:'none',onUpdate:()=>{document.getElementById('liveN').textContent=Math.round(cnt.v).toLocaleString('fr-FR').replace(/ /g,' ')}},.1);
+tl.to('#live',{autoAlpha:0,y:-30,duration:.3},2.15);
+tl.to('#bighead',{scale:.27,y:-330,duration:.55,ease:'power3.inOut'},2.15);
+C('#chk',2.3);
+S('#lk1','#lk2',2.58);tl.fromTo('#lk2',{scale:.6},{scale:1,duration:.35,ease:'back.out(2)'},2.58);
+tl.to('#chk',{scale:1.03,duration:.25,yoyo:true,repeat:1},3.94);
+P('#b60',5.2,{ease:'back.out(3)'});
+(function(){const c=document.getElementById('chk'),w=c.parentNode;
+ ['top','bot'].forEach((k,i)=>{const d=c.cloneNode(true);d.removeAttribute('id');d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  d.id='chk'+k;d.className='card';d.style.position='absolute';d.style.left='50%';d.style.marginLeft='-380px';d.style.top='0';d.style.opacity='0';d.style.visibility='hidden';
+  d.style.transform='';d.style.filter='';
+  d.querySelectorAll('span,div').forEach(e=>{if(e.children.length===0&&e.textContent.includes('Sécurisé'))e.remove();});
+  d.querySelectorAll('.h').forEach(e=>{e.classList.remove('h');e.style.opacity='1';e.style.visibility='visible';e.style.transform='';});
+  d.style.clipPath=i?'polygon(0 52%,30% 47%,55% 56%,78% 49%,100% 54%,100% 100%,0 100%)':'polygon(0 0,100% 0,100% 54%,78% 49%,55% 56%,30% 47%,0 52%)';
+  w.style.position='absolute';w.appendChild(d);});})();
+tl.set('#chktop,#chkbot',{autoAlpha:1},5.85);tl.set('#chk',{autoAlpha:0},5.85);
+tl.to('#chktop',{x:-90,y:-160,rotation:-11,autoAlpha:0,duration:.42,ease:'power2.in'},5.88);
+tl.to('#chkbot',{x:70,y:420,rotation:14,autoAlpha:0,duration:.42,ease:'power2.in'},5.88);
+tl.to('#bighead',{x:-444,y:-443,scale:.24,duration:.6,ease:'power3.inOut'},5.8);tl.set('#bighead',{autoAlpha:0},6.42);
+R('#ttl',6.3);
+tl.to('#s0',{autoAlpha:0,y:-420,filter:'blur(12px)',duration:.42,ease:'power2.in'},6.85);
+
+/* ---------- RAIL ---------- */
+const CH=[6.9,11.9,19.52,26.11,38.83,41.51,48.69,53.1,55.88,61.74,65.98];
+tl.fromTo('#rail',{autoAlpha:0},{autoAlpha:1,duration:.01},6.4);tl.fromTo('#railG',{autoAlpha:0},{autoAlpha:1,duration:.3},6.4);
+tl.fromTo('#railB',{scaleY:0},{scaleY:1,duration:.6,ease:'power2.out'},6.6);
+const labs=gsap.utils.toArray('.lab');
+CH.forEach((t,i)=>{
+  if(i>0)tl.fromTo('#mk',{y:-170},{y:0,duration:.55,ease:'back.out(1.5)',immediateRender:false},t);
+  tl.fromTo('#mkDash',{opacity:.9},{opacity:0,duration:.5,immediateRender:false},t+.1);
+  if(i>0)tl.to(labs[i-1],{autoAlpha:0,x:-20,duration:.15},t);
+  tl.fromTo(labs[i],{autoAlpha:0,x:-30,scale:.8},{autoAlpha:1,x:0,scale:1,duration:.4,ease:'back.out(2)'},t+.25);
+});
+tl.to('#rail',{autoAlpha:0,duration:.35},70.4);
+
+/* ---------- S1 ---------- */
+scene('#s1',6.9,11.9);
+const pc={v:3};tl.to(pc,{v:94,duration:1.6,ease:'power1.inOut',onUpdate:()=>{document.getElementById('s1pct').textContent=Math.round(pc.v)+' %'}},7.5);
+tl.fromTo('#s1bar',{scaleX:.03},{scaleX:.94,duration:1.6,ease:'power1.inOut'},7.5);
+O('#s1prog',9.5,.15);P('#s1open',9.55);
+R('#s1tabs',9.76);
+tl.fromTo('#s1cur',{autoAlpha:0,x:820,y:1000},{autoAlpha:1,x:520,y:880,duration:.4,ease:'power2.out'},9.6);
+tl.to('#s1open',{scale:.88,duration:.09,yoyo:true,repeat:1},10.0);tl.to('#s1open',{backgroundColor:'#1D4FD0',duration:.1},10.0);
+tl.fromTo('#s1ring',{autoAlpha:.9,scale:.3},{autoAlpha:0,scale:1.6,duration:.4,immediateRender:false},10.0);
+tl.to('#s1cur',{x:840,y:1010,duration:.3,ease:'power2.inOut'},10.15);tl.to('#s1cur',{scale:.85,duration:.08,yoyo:true,repeat:1},10.45);
+O('#s1cur',10.9,.2);
+tl.to('#s1hl',{x:400,duration:.4,ease:'power3.inOut'},10.45);tl.to('#s1code',{color:'#2F66F0',duration:.2},10.6);
+R('#s1term',10.7);
+R('#s1web',11.06);P('#s1x',11.3,{ease:'back.out(3)'});
+
+/* ---------- S2 ---------- */
+scene('#s2',11.9,19.52);
+P('#s2pc',12.4);P('#s2f',12.6);P('#s2n1',12.85);
+tl.to('#s2n1',{autoAlpha:0,duration:.15},14.3);P('#s2n2',14.38);
+tl.fromTo('#s2v',{scaleY:0},{scaleY:1,duration:.3},15.7);tl.fromTo('#s2h',{scaleX:0},{scaleX:1,duration:.4},15.95);tl.fromTo('.s2d',{scaleY:0},{scaleY:1,duration:.25,stagger:.05},16.3);
+P('#s2a',17.5);P('#s2b',18.06);P('#s2c',18.9);
+
+/* ---------- S3 ---------- */
+scene('#s3',19.52,26.11);
+C('#s3a',19.6);R('#s3t',20.6);
+tl.to('#s3hl',{x:330,backgroundColor:'#2F66F0',duration:.4,ease:'power3.inOut'},21.86);tl.to('#s3lo',{color:'#fff',duration:.2},22.0);tl.to('#s3cl',{color:'#8C9099',duration:.2},22.0);
+R('#s3p',22.56);tl.fromTo('#s3path',{width:0},{width:560,duration:.6,ease:'steps(19)'},22.7);P('#s3ok',23.3);
+C('#s3v',23.8);tl.fromTo('.s3f',{autoAlpha:0,y:20},{autoAlpha:1,y:0,stagger:.1,duration:.3},24.1);
+P('#s3r',24.52);P('#s3w',25.04);tl.to('#s3v',{borderColor:'#2F66F0',duration:.3},25.04);
+
+/* ---------- S4 ---------- */
+scene('#s4',26.11,38.83);
+tl.fromTo('#s4ring',{scale:.7,autoAlpha:0},{scale:1,autoAlpha:1,duration:.6},26.3);
+tl.to('#s4ring',{rotation:40,duration:12,ease:'none'},26.3);
+const N=[28.96,29.82,32.52,34.62,36.10],D=[30.36,31.64,33.32,35.42,37.02],cs=gsap.utils.toArray('.s4c');
+N.forEach((t,i)=>{tl.to('#s4l'+(i+1),{strokeDashoffset:0,duration:.3},t-.1);P('#s4n'+(i+1),t+.05);S(cs[i],cs[i+1],t+.2);R('#s4d'+(i+1),D[i],{duration:.3});});
+tl.to('#s4hub',{scale:1.08,duration:.2,yoyo:true,repeat:1},37.4);
+
+/* ---------- S5 ---------- */
+scene('#s5',38.83,41.51);
+R('#s5list',38.95);
+tl.to('#s5list',{autoAlpha:0,x:-300,rotation:-8,duration:.35,ease:'power2.in'},40.0);
+P('#s5c',40.1);
+tl.fromTo('#s5p',{autoAlpha:0,y:-120,rotation:-14},{autoAlpha:1,y:0,rotation:-4,duration:.4,ease:'back.out(1.5)'},40.3);
+tl.to('#s5p',{y:360,scale:.25,autoAlpha:0,duration:.4,ease:'power2.in'},40.85);
+tl.to('#s5st1',{autoAlpha:0,duration:.1},41.1);tl.to('#s5c',{borderColor:'#2F66F0',rotation:90,duration:.4},41.1);
+R('#s5bars',40.9,{duration:.3});tl.fromTo('.s5b',{scaleX:0},{scaleX:1,duration:.45,stagger:.06},41.0);
+
+/* ---------- S6 ---------- */
+scene('#s6',41.51,48.69);
+tl.fromTo('#s6b',{autoAlpha:0,scale:.9},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.4)'},41.6);
+tl.fromTo('#s6u',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.4,ease:'back.out(2)'},42.0);
+tl.to('#s6u',{autoAlpha:0,scale:.6,duration:.25},44.7);
+gsap.utils.toArray('.pol').forEach((p,i)=>tl.fromTo(p,{autoAlpha:0,y:-80},{autoAlpha:1,y:0,duration:.4,ease:'back.out(1.8)'},[45.02,45.26,45.44,45.68,45.9][i]));
+C('#s6p',47.3);
+tl.to('.s6s',{strokeDashoffset:0,duration:.4,stagger:.08},47.6);
+const s6n=gsap.utils.toArray('.s6n');S(s6n[0],s6n[1],47.75);S(s6n[1],s6n[2],48.05);
+
+/* ---------- S7 ---------- */
+scene('#s7',48.69,53.1);
+tl.fromTo('#s7c',{rotationY:-18,rotationX:6,transformPerspective:1600},{rotationY:-6,rotationX:3,duration:4.4,ease:'none'},48.69);
+P('#s7star',49.24);tl.to('#s7kbg',{opacity:1,duration:.3},50.4);
+tl.to('.s7l',{opacity:.35,duration:.3},50.4);
+tl.set('#s7m',{autoAlpha:1},52.2);tl.to('#s7m',{height:110,duration:.35,ease:'power2.out'},52.2);
+
+/* ---------- S8 ---------- */
+scene('#s8',53.1,55.88);
+tl.fromTo('.ph8',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.35,stagger:.07,ease:'back.out(1.5)'},53.2);
+tl.fromTo('#s8mag',{autoAlpha:0,x:0},{autoAlpha:1,x:450,duration:.9,ease:'power1.inOut'},53.4);
+O('#s8mag',54.3,.2);
+tl.to('#s8yc',{opacity:1,duration:.3},54.02);tl.to('#s8y',{scale:1.15,y:-20,duration:.4,ease:'back.out(2)'},54.02);
+tl.to('#s8y .scr',{borderColor:'#2F66F0',duration:.3},54.02);
+S('#s8t1','#s8t2',54.2);
+tl.to('.ph8:not(#s8y)',{opacity:.45,duration:.3},54.8);
+
+/* ---------- S9 ---------- */
+scene('#s9',55.88,61.74);
+C('#s9cam',56.7);
+const tc={v:55};tl.to(tc,{v:57,duration:1.4,ease:'none',onUpdate:()=>{document.getElementById('s9tc').textContent='00:'+Math.floor(tc.v)}},56.8);
+tl.to('#s9cam',{autoAlpha:0,y:-200,scale:.6,duration:.35,ease:'power2.in'},57.8);
+P('#s9fold',58.0);R('#s9file',58.1);
+tl.to('#s9file',{y:300,scale:.4,autoAlpha:0,duration:.45,ease:'power2.in'},59.2);
+tl.fromTo('#s9ring',{opacity:1,scale:.8},{opacity:0,scale:1.4,duration:.5,immediateRender:false},59.62);
+tl.to('#s9fold',{x:-170,duration:.4,ease:'power2.inOut'},60.5);
+C('#s9p',60.72);
+
+/* ---------- S10 ---------- */
+scene('#s10',61.74,65.98);
+const wv=document.getElementById('wave');for(let i=0;i<40;i++){const b=document.createElement('i');b.className='wb'+((i>9&&i<14)||(i>25&&i<29)?' cut':'');b.style.height=(20+Math.abs(Math.sin(i*1.7))*90)+'px';wv.appendChild(b)}
+tl.fromTo('#L1',{autoAlpha:0,z:0},{autoAlpha:1,duration:.4},61.9);
+tl.to('#wave .cut',{scaleY:0,width:0,flex:0,duration:.35,stagger:.05},62.36);
+tl.fromTo('#L2',{autoAlpha:0},{autoAlpha:1,duration:.4},63.06);
+tl.fromTo('#L3',{autoAlpha:0},{autoAlpha:1,duration:.4},63.78);
+tl.to('#s10st',{autoAlpha:0,y:-120,duration:.35,ease:'power2.in'},64.85);
+R('#s10r',65.08);
+
+/* ---------- S11 ---------- */
+scene('#s11',65.98,70.46);
+const vw=document.getElementById('s11w');for(let i=0;i<22;i++){const b=document.createElement('i');b.style.cssText='width:5px;border-radius:3px;background:#fff;height:'+(10+Math.abs(Math.sin(i*1.3))*32)+'px';vw.appendChild(b)}
+P('#s11rec',67.2);O('#s11rec',68.1,.15);C('#s11v',68.2);
+tl.to('#s11hook',{scale:1.3,duration:.5,ease:'back.out(2.2)'},69.9);
+
+/* ---------- S12 ---------- */
+scene('#s12',70.46,73.49);
+const STEPS=['Départ · dossier vide','App desktop','Un dossier','Chat local','Cinq outils','Un prompt','Tes goûts','La ligne clé','Sortir du lot','Filme et dépose','Claude monte','Retours','Reel fini'];
+const L12=document.getElementById('s12l');
+STEPS.forEach((s,i)=>{const r=document.createElement('div');r.className='chkrow';r.style.top=(i*65)+'px';r.innerHTML='<span class="c">✓</span><span>'+s+'</span>';r.id='k'+i;L12.appendChild(r)});
+tl.fromTo('#s12l',{autoAlpha:0},{autoAlpha:1,duration:.3},70.5);
+STEPS.forEach((s,i)=>{const t=70.7+i*0.17;tl.to('#k'+i+' .c',{backgroundColor:'#2F66F0',borderColor:'#2F66F0',duration:.12},t);tl.to('#k'+i,{color:'#121418',duration:.12},t);});
+tl.to('#k0',{fontWeight:800},70.7);tl.to('#k12',{fontWeight:800},72.8);
+tl.fromTo('#s12fill',{scaleY:0},{scaleY:1,duration:2.1,ease:'none'},70.7);
+tl.fromTo('#s12ph',{autoAlpha:0,scale:.4,rotation:-20},{autoAlpha:1,scale:1,rotation:8,duration:.5,ease:'back.out(1.8)'},72.9);
+
+/* ---------- S13 ---------- */
+scene('#s13',73.49,76.06);
+R('#s13a',73.55);R('#s13b',73.75);
+tl.fromTo('#s13sc',{autoAlpha:0,x:0},{autoAlpha:1,x:400,duration:.6,ease:'power1.inOut'},74.1);tl.fromTo('#s13cut',{scaleX:0},{scaleX:1,duration:.6,ease:'power1.inOut'},74.1);
+tl.to('#s13b',{scale:1.07,borderColor:'#2F66F0',boxShadow:'0 30px 70px rgba(47,102,240,.25)',duration:.4,ease:'back.out(2)'},75.08);
+
+/* ---------- S14 ---------- */
+tl.to('#ctaBg',{opacity:1,duration:.5},75.9);
+scene('#s14',76.06,77.98);
+R('#s14bar',76.15);
+const KW='MONTAGE',kd=document.getElementById('s14keys'),inp=document.getElementById('s14in');
+KW.split('').forEach((ch,i)=>{const k=document.createElement('div');k.className='key';k.id='kk'+i;k.textContent=ch;kd.appendChild(k);
+  const t=76.3+i*.085;tl.fromTo('#kk'+i,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'back.out(2)'},t);tl.to('#kk'+i,{y:6,boxShadow:'0 0px 0 #DADDE5',duration:.06,yoyo:true,repeat:1},t+.2);});
+const ty={v:0};tl.to(ty,{v:KW.length,duration:.62,ease:'none',onUpdate:()=>{inp.textContent=KW.slice(0,Math.round(ty.v))}},76.4);
+tl.fromTo('#s14dm',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.45,ease:'back.out(1.6)'},77.05);
+
+/* ---------- S15 ---------- */
+scene('#s15',77.98,null);
+tl.fromTo('#s15ring',{scale:.5},{scale:1,duration:.5,ease:'back.out(1.8)'},78.0);
+tl.to('#s15ring',{rotation:360,duration:3.6,ease:'none'},78.0);
+tl.to('#s15ring > div',{rotation:-360,duration:3.6,ease:'none'},78.0);
+tl.fromTo('#s15cur',{autoAlpha:0,x:120,y:80},{autoAlpha:1,x:0,y:0,duration:.35,ease:'power2.out'},78.05);
+tl.to('#s15f',{scale:.92,duration:.08,yoyo:true,repeat:1},78.4);
+S('#s15f','#s15d',78.5);P('#s15plus',78.55);O('#s15cur',78.9,.2);
+R('#s15ep',79.0);
+S('#s15lock','#s15play',80.32);P('#s15play',80.32);S('#s15l1','#s15l2',80.32);
+tl.to('#s15ep',{borderColor:'#2F66F0',duration:.3},80.32);
+
+
+/* ---------- AVATAR QUI PARLE (sprite 12x6, 12 i/s) ---------- */
+function talk(sel,t0,t1){const el=document.querySelector(sel),o={f:0};
+  tl.fromTo(o,{f:0},{f:(t1-t0)*12,duration:t1-t0,ease:'none',onUpdate:()=>{const n=Math.floor(o.f)%72;el.style.backgroundPosition=((n%12)/11*100)+'% '+(Math.floor(n/12)/5*100)+'%'}},t0);}
+talk('#bighead',0,6.5);talk('#mkT',6.4,70.8);talk('#t9',56.6,58.3);talk('#t10',64.9,66.5);talk('#t11',65.9,70.6);talk('#t13',73.4,76.2);talk('#s14h',76.0,78.1);talk('#t15',77.9,81.6);
+window.__timelines=window.__timelines||{};window.__timelines['monteur-ia']=tl;
+</script></body></html>

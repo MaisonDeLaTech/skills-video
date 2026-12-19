@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>a17-chat-question-reponse</title>
+<!--
+  FICHE ANIMATION
+  id       : A17
+  nom      : chat-question-reponse
+  montre   : Une question tapée lettre par lettre, envoyée, la réponse arrive et la phrase clé est surlignée
+  quand    : « demande-lui… et là il répond »
+  source   : Mostafa Magdy · AI Agents · https://www.youtube.com/watch?v=cKVUQ_dDqAc · 01:08-01:35
+  fonction : a17Chat(t)  durée ≈ 4.5 s
+  ajoutée  : 2026-12-16
+  Copier dans index.html : le bloc CSS A17, le bloc HTML A17 dans une scène, la fonction JS A17.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A17 (début) ===== */
+.a17-bar{position:absolute;left:460px;top:800px;width:1000px;height:120px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);border-radius:60px;display:flex;align-items:center;padding:0 40px;font-size:38px;white-space:pre}
+.a17-send{position:absolute;right:20px;top:20px;width:80px;height:80px;border-radius:50%;background:var(--blue);color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center}
+.a17-q{position:absolute;right:460px;top:200px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);background:var(--lav2);padding:30px 46px;font-size:40px;font-weight:600}
+.a17-r{position:absolute;left:460px;top:390px;width:1000px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(70,64,160,.18);padding:46px 56px;font-size:46px;line-height:1.5}
+.a17-hl{position:relative;font-weight:800;color:var(--blue);white-space:nowrap}
+.a17-mk{position:absolute;left:-6px;right:-6px;bottom:2px;height:22px;background:var(--lav);opacity:.45;transform-origin:left}
+.a17-ch{display:inline;opacity:0}
+/* ===== CSS A17 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a17-chat-question-reponse" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+<div id="sA17" class="scene clip" data-start="0" data-duration="4.5" data-track-index="1">
+<!-- ===== HTML A17 (début) ===== -->
+<div id="a17"><div class="a17-q">Quand est ma réunion ?</div>
+<div class="a17-r">Je n'ai pas accès à <span class="a17-hl"><span class="a17-mk"></span>ton agenda</span>.</div>
+<div class="a17-bar"><span><span class="a17-ch">Q</span><span class="a17-ch">u</span><span class="a17-ch">a</span><span class="a17-ch">n</span><span class="a17-ch">d</span> <span class="a17-ch">e</span><span class="a17-ch">s</span><span class="a17-ch">t</span> <span class="a17-ch">m</span><span class="a17-ch">a</span> <span class="a17-ch">r</span><span class="a17-ch">é</span><span class="a17-ch">u</span><span class="a17-ch">n</span><span class="a17-ch">i</span><span class="a17-ch">o</span><span class="a17-ch">n</span> <span class="a17-ch">?</span></span><div class="a17-send">↑</div></div></div>
+<!-- ===== HTML A17 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A17 (début) =====
+function a17Chat(t){
+  tl.fromTo('#a17 .a17-bar',{y:90,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},t);
+  tl.to('#a17 .a17-ch',{opacity:1,duration:.01,stagger:.05},t+.4);
+  tl.to('#a17 .a17-send',{scale:.8,duration:.1,yoyo:true,repeat:1},t+1.6);
+  tl.fromTo('#a17 .a17-q',{y:520,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'},t+1.8);
+  tl.fromTo('#a17 .a17-r',{y:60,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'},t+2.4);
+  tl.fromTo('#a17 .a17-mk',{scaleX:0},{scaleX:1,duration:.5,ease:'power2.inOut'},t+3.1);
+}
+// ===== JS A17 (fin) =====
+a17Chat(0.1);
+tl.to({}, {duration:.01},4.49);
+window.__timelines=window.__timelines||{};window.__timelines['a17-chat-question-reponse']=tl;
+</script></body></html>

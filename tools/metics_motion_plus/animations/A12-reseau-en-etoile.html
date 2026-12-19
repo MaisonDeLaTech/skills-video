@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A12 reseau-en-etoile</title>
+<!--
+  FICHE ANIMATION
+  id       : A12
+  nom      : reseau-en-etoile
+  montre   : un seul agent au centre qui contacte ou pilote plusieurs cibles, les traits se tracent un par un
+  quand    : « il appelle des entreprises », « il se connecte à Instagram, Gmail, WhatsApp »
+  source   : مدرسة الذكاء الاصطناعي · Muse AI (youtu.be/3etTzTjUZsM) · 00:31-00:34
+  fonction : a12Etoile(t, {title, hub, items})  2 à 4 cibles ; durée ≈ 3 s
+  ajoutée  : 2026-12-16
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A12 (début) ===== */
+.a12-title{position:absolute;left:0;width:1920px;top:110px;text-align:center;font:900 68px Inter}
+.a12-wires{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.a12-wires line{stroke:var(--lav);stroke-width:7;stroke-linecap:round}
+.a12-item{position:absolute;left:280px;width:520px;height:150px;border-radius:32px;background:#fff;box-shadow:0 24px 56px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font:800 50px Inter}
+.a12-hub{position:absolute;left:1300px;top:440px;width:320px;height:320px;border-radius:160px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:900 58px Inter;text-align:center}
+.a12-pulse{position:absolute;left:1300px;top:440px;width:320px;height:320px;border-radius:160px;border:6px solid var(--blue);opacity:0}
+/* ===== CSS A12 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a12-reseau-en-etoile" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<div id="sA12" class="scene clip" data-start="0" data-duration="4" data-track-index="1">
+<!-- ===== HTML A12 (début) ===== -->
+  <div class="a12-title" id="a12T"></div>
+  <svg class="a12-wires" id="a12W" viewBox="0 0 1920 1080"></svg>
+  <div class="a12-pulse" id="a12P"></div>
+  <div class="a12-hub" id="a12H"></div>
+  <div id="a12Box"></div>
+<!-- ===== HTML A12 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A12 (début) =====
+function a12Etoile(t,o){
+  const n=o.items.length, box=document.getElementById('a12Box'), svg=document.getElementById('a12W');
+  document.getElementById('a12T').textContent=o.title;
+  document.getElementById('a12H').textContent=o.hub;
+  o.items.forEach((txt,i)=>{
+    const cy=600+(i-(n-1)/2)*200;
+    const d=document.createElement('div'); d.className='a12-item'; d.id='a12I'+i; d.style.top=(cy-75)+'px'; d.textContent=txt; box.appendChild(d);
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    const x1=1300,y1=600,x2=800,y2=cy, L=Math.hypot(x2-x1,y2-y1);
+    Object.entries({id:'a12L'+i,x1,y1,x2,y2}).forEach(([k,v])=>l.setAttribute(k,v));
+    l.style.strokeDasharray=L; l.style.strokeDashoffset=L; l.style.opacity=0; svg.appendChild(l);
+  });
+  tl.fromTo('#a12H',{scale:.4,opacity:0},{scale:1,opacity:1,duration:.45,ease:'back.out(1.7)'},t);
+  tl.fromTo('#a12T',{y:30,opacity:0},{y:0,opacity:1,duration:.35},t+.3);
+  tl.fromTo('#a12P',{scale:1,opacity:.8},{scale:1.5,opacity:0,duration:.8,repeat:1,immediateRender:false},t+.6);
+  o.items.forEach((_,i)=>{
+    const s=t+.9+i*.35;
+    tl.set('#a12L'+i,{opacity:1},s);
+    tl.to('#a12L'+i,{strokeDashoffset:0,duration:.35,ease:'power2.out'},s);
+    tl.fromTo('#a12I'+i,{x:-60,opacity:0},{x:0,opacity:1,duration:.35,ease:'power3.out'},s+.2);
+  });
+}
+// ===== JS A12 (fin) =====
+a12Etoile(.2,{title:'Il agit à ta place',hub:'Agent',items:['Instagram','Gmail','Appels']});
+tl.to({}, {duration:.01}, 3.99);
+window.__timelines=window.__timelines||{};window.__timelines['a12-reseau-en-etoile']=tl;
+</script></body></html>

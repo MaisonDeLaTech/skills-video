@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A00 modele</title>
+<!--
+  FICHE ANIMATION
+  id       : A00
+  nom      : modele
+  montre   : (l'idée que cette animation explique, en une phrase)
+  quand    : (le type de phrase dite qui l'appelle, ex. « ça passe de X à Y »)
+  source   : (titre vidéo · lien · mm:ss-mm:ss · planche .tmp/anims/<slug>/planche.jpg)
+  fonction : a00Modele(t)  durée ≈ 2 s
+  ajoutée  : AAAA-MM-JJ
+  Règles   : classes et ids préfixés par l'id (a00-...), jamais .win .keys .card seuls ;
+             pas de radial-gradient ni clip-path décoratifs ; rien par-dessus une vidéo.
+  Copier dans index.html : le bloc CSS A00, le bloc HTML A00 dans une scène, la fonction JS A00.
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#22B356;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A00 (début) ===== */
+.a00-box{position:absolute;left:760px;top:390px;width:400px;height:300px;background:#fff;border-radius:34px;
+  box-shadow:0 30px 70px rgba(70,64,160,.18);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:64px;color:var(--blue)}
+/* ===== CSS A00 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a00-modele" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+<div id="sA00" class="scene clip" data-start="0" data-duration="3" data-track-index="1">
+<!-- ===== HTML A00 (début) ===== -->
+  <div class="a00-box" id="a00Box">Idée</div>
+<!-- ===== HTML A00 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A00 (début) =====
+function a00Modele(t){
+  tl.fromTo('#a00Box',{y:80,opacity:0,filter:'blur(12px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.5,ease:'power3.out'},t);
+}
+// ===== JS A00 (fin) =====
+a00Modele(.3);
+tl.to({}, {duration:.01},2.99);
+window.__timelines=window.__timelines||{};window.__timelines['a00-modele']=tl;
+</script></body></html>

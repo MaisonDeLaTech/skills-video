@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>A09 retour-a-la-seconde</title>
+<!--
+  FICHE ANIMATION
+  id       : A09
+  nom      : retour-a-la-seconde
+  montre   : on dit à l'IA ce qui cloche à une seconde précise (pas « corrige »), elle le voit et le corrige
+  quand    : « à la seconde 5 le mouvement est lent », bon retour contre mauvais retour
+  source   : MAVEN · cours Antigravity (youtu.be/U1SeVzpFUeE) · 00:18-00:25 et 05:50-06:00
+  fonction : a09Retour(t, {bad, good, time, at, done})  at = position 0 à 1 sur la barre ; durée ≈ 4,5 s
+  ajoutée  : 2026-12-09
+-->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Var.woff2") format("woff2");font-weight:100 900}
+:root{--blue:#0201E5;--lav:#9C96EE;--lav2:#EEECFA;--ink:#0B0B1A;--green:#148A3C;--red:#E5484D;--bg:#F6F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ===== CSS A09 (début) ===== */
+.a09-vid{position:absolute;left:170px;top:190px;width:700px;height:520px;border-radius:34px;background:#fff;padding:14px;box-shadow:0 30px 70px rgba(70,64,160,.2)}
+.a09-ph{width:100%;height:100%;border-radius:22px;background:var(--lav2)}
+.a09-bar{position:absolute;left:170px;top:780px;width:700px;height:14px;border-radius:7px;background:var(--lav2)}
+.a09-fill{position:absolute;left:0;top:0;height:14px;width:700px;border-radius:7px;background:var(--blue);transform-origin:left}
+.a09-dot{position:absolute;top:-15px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--red);border:7px solid #fff}
+.a09-ok{background:var(--green)}
+.a09-tc{position:absolute;top:44px;width:150px;margin-left:-75px;text-align:center;font:800 34px Inter;color:#fff;background:var(--red);border-radius:14px;padding:6px 0}
+.a09-msg{position:absolute;left:990px;width:760px;border-radius:30px;background:#fff;padding:34px 40px;font:700 42px/1.3 Inter;box-shadow:0 24px 56px rgba(70,64,160,.18)}
+.a09-bad{top:210px;color:#6B6B7C}
+.a09-strike{position:absolute;left:34px;top:50%;height:8px;width:300px;margin-top:-4px;border-radius:4px;background:var(--red);transform-origin:left}
+.a09-good{top:420px;border:6px solid var(--blue)}
+.a09-done{position:absolute;left:990px;top:700px;font:900 52px Inter;color:var(--green)}
+/* ===== CSS A09 (fin) ===== */
+</style></head><body>
+<div id="root" data-composition-id="a09-retour" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<div id="sA09" class="scene clip" data-start="0" data-duration="5" data-track-index="1">
+<!-- ===== HTML A09 (début) ===== -->
+  <div class="a09-vid" id="a09V"><div class="a09-ph"></div></div>
+  <div class="a09-bar" id="a09B"><div class="a09-fill" id="a09F"></div><div class="a09-dot" id="a09D"></div><div class="a09-tc" id="a09T"></div></div>
+  <div class="a09-msg a09-bad" id="a09X"><span id="a09Xt" data-layout-allow-occlusion></span><div class="a09-strike" id="a09S"></div></div>
+  <div class="a09-msg a09-good" id="a09G"></div>
+  <div class="a09-done" id="a09OK"></div>
+<!-- ===== HTML A09 (fin) ===== -->
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// ===== JS A09 (début) =====
+function a09Retour(t,o){
+  const x=(o.at*100)+'%';
+  document.getElementById('a09D').style.left=x;
+  const tc=document.getElementById('a09T');tc.style.left=x;tc.textContent=o.time;
+  document.getElementById('a09Xt').textContent=o.bad;
+  document.getElementById('a09G').textContent=o.good;
+  document.getElementById('a09OK').textContent='✓ '+o.done;
+  tl.fromTo(['#a09V','#a09B'],{y:60,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},t);
+  tl.fromTo('#a09F',{scaleX:0},{scaleX:o.at,duration:.9,ease:'none'},t+.3);
+  tl.fromTo('#a09X',{x:60,opacity:0},{x:0,opacity:1,duration:.35},t+.5);
+  tl.fromTo('#a09S',{scaleX:0},{scaleX:1,duration:.3,ease:'power2.out'},t+1.2);
+  tl.fromTo(['#a09D','#a09T'],{scale:0,opacity:0},{scale:1,opacity:1,duration:.35,ease:'back.out(2.5)'},t+1.6);
+  tl.fromTo('#a09G',{y:60,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.45,ease:'back.out(1.4)'},t+2);
+  tl.to('#a09D',{backgroundColor:'#148A3C',scale:1.3,duration:.2,yoyo:true,repeat:1},t+3.2);
+  tl.set(['#a09D','#a09T'],{backgroundColor:'#148A3C'},t+3.5);
+  tl.fromTo('#a09OK',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.35,ease:'back.out(2)'},t+3.5);
+}
+// ===== JS A09 (fin) =====
+a09Retour(.2,{bad:'« Corrige »',good:'À 0:07, le cavalier bouge avant que la voix le dise.',time:'0:07',at:.45,done:'Corrigé'});
+tl.to({}, {duration:.01}, 4.99);
+window.__timelines=window.__timelines||{};window.__timelines['a09-retour']=tl;
+</script></body></html>
